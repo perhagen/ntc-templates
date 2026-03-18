@@ -25,7 +25,7 @@ Requirements for initial release. Each maps to roadmap phases.
 ### Pipe-Filtered Command Variants
 
 - [x] **TMPL-10**: TextFSM template for `show resource usage detail memory` (synthetic name for `show resource usage detail | i Resource|memory`)
-- [ ] **TMPL-11**: TextFSM template for `show traffic summary` (synthetic name for `show traffic | i 1 minute|Data|side`) with Filldown for INTERFACE
+- [x] **TMPL-11**: TextFSM template for `show traffic summary` (synthetic name for `show traffic | i 1 minute|Data|side`) with Filldown for INTERFACE
 - [x] **TMPL-12**: TextFSM template for `show traffic drop` (synthetic name for `show traffic | i drop`) capturing DROP_RATE, TOTAL_DROPPED
 
 ### Index and Test Infrastructure
@@ -71,7 +71,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | TMPL-08 | Phase 2 | Complete |
 | TMPL-09 | Phase 2 | Complete |
 | TMPL-10 | Phase 3 | Complete |
-| TMPL-11 | Phase 3 | Pending |
+| TMPL-11 | Phase 3 | Complete |
 | TMPL-12 | Phase 3 | Complete |
 | INFR-01 | Phase 1 | Complete |
 | INFR-02 | Phase 1 | Complete |
