@@ -1,0 +1,38 @@
+fp3140-1(LOCAL):******************************************************
+
+Frame drop:
+  Dst MAC L2 Lookup Failed (dst-l2_lookup-fail)                               96
+  FP L2 rule drop (l2_acl)                                                     1
+  Packet is blocked as requested by snort (snort-block)                    56354
+
+Last clearing: 21:00:32 UTC May 31 2023 by enable_1
+
+Flow drop:
+
+Last clearing: 21:00:32 UTC May 31 2023 by enable_1
+
+
+fp3140-2:*************************************************************
+
+Frame drop:
+  Dst MAC L2 Lookup Failed (dst-l2_lookup-fail)                               96
+  Packet is blocked as requested by snort (snort-block)                    55949
+
+Last clearing: 21:00:32 UTC May 31 2023 by enable_1
+
+Flow drop:
+
+Last clearing: 21:00:32 UTC May 31 2023 by enable_1
+
+
+fp3140-3:*************************************************************
+
+Frame drop:
+  Dst MAC L2 Lookup Failed (dst-l2_lookup-fail)                               96
+  Packet is blocked as requested by snort (snort-block)                    55889
+
+Last clearing: 21:00:31 UTC May 31 2023 by enable_1
+
+Flow drop:
+
+Last clearing: 21:00:31 UTC May 31 2023 by enable_1

@@ -1,0 +1,48 @@
+Usage Summary In Cluster:*********************************************
+Resource                 Current        Peak      Limit        Denied Context
+memory                         0         N/A  unlimited             0 System
+SSH Client                     0         N/A         15             0 System
+Storage                        0         N/A  unlimited             0 System
+Syslogs [rate]                 0         N/A        N/A             0 System
+Conns                        372         N/A   30000000             0 System
+Xlates                         0         N/A        N/A             0 System
+Hosts                         21         N/A        N/A             0 System
+Conns [rate]                4151         N/A        N/A             0 System
+Inspects [rate]             4151         N/A        N/A             0 System
+Mac-addresses                 15         N/A      49152             0 System
+Routes                        30         N/A  unlimited             0 System
+Other VPN Sessions             0         N/A      60000             0 System
+Other VPN Burst                0         N/A      60000             0 System
+AnyConnect                     0         N/A      60000             0 System
+AnyConnect Burst               0         N/A      60000             0 System
+IKEv1 in-negotiation           0         N/A  unlimited             0 System
+
+
+fp3140-1(LOCAL):******************************************************
+Resource                 Current        Peak      Limit        Denied Context
+Conns                        131         146   10000000             0 System
+Hosts                          7           7        N/A             0 System
+Conns [rate]                1376        1515        N/A             0 System
+Inspects [rate]             1376        1515        N/A             0 System
+Mac-addresses                  5           5      16384             0 System
+Routes                        10          10  unlimited             0 System
+
+
+fp3140-2:*************************************************************
+Resource                 Current        Peak      Limit        Denied Context
+Conns                        126         144   10000000             0 System
+Hosts                          7           7        N/A             0 System
+Conns [rate]                1355        1500        N/A             0 System
+Inspects [rate]             1355        1500        N/A             0 System
+Mac-addresses                  5           5      16384             0 System
+Routes                        10          10  unlimited             0 System
+
+
+fp3140-3:*************************************************************
+Resource                 Current        Peak      Limit        Denied Context
+Conns                        115         149   10000000             0 System
+Hosts                          7           7        N/A             0 System
+Conns [rate]                1420        1549        N/A             0 System
+Inspects [rate]             1420        1549        N/A             0 System
+Mac-addresses                  5           5      16384             0 System
+Routes                        10          10  unlimited             0 System
