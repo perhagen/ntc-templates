@@ -1,0 +1,15 @@
+Value Filldown NODE (\S+)
+Value Required MODEL (.+)
+Value UUID (\S+)
+Value LSP_VERSION (\S+)
+Value VDB_VERSION (\S+)
+
+Start
+  ^-+\[\s*${NODE}\s*\]-+ -> Continue
+  ^Model\s+:\s+${MODEL}
+  ^UUID\s+:\s+${UUID}
+  ^LSP\s+version\s+:\s+${LSP_VERSION}
+  ^VDB\s+version\s+:\s+${VDB_VERSION} -> Record
+  ^-+\s*$$
+  ^\s*$$
+  ^. -> Error

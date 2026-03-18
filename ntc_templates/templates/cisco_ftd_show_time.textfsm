@@ -1,0 +1,8 @@
+Value UTC (.+)
+Value LOCALTIME (.+)
+
+Start
+  ^UTC\s+-\s+${UTC}
+  ^Localtime\s+-\s+${LOCALTIME}
+  ^\s*$$
+  ^. -> Error
