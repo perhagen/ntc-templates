@@ -1,0 +1,7 @@
+Value CURRENT (\d+)
+Value MOST_USED (\d+)
+
+Start
+  ^${CURRENT}\s+in\s+use,\s+${MOST_USED}\s+most\s+used
+  ^\s*$$
+  ^. -> Error
