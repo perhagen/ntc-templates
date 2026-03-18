@@ -1,0 +1,11 @@
+Usage Summary In Cluster:*********************************************
+421 in use, fwd connection 668 in use, dir connection 1344 in use, centralized connection 0 in use (Cluster-wide aggregated)
+
+fp3140-1(LOCAL):******************************************************
+146 in use, 147 most used, fwd connection 215 in use, 1990 most used, dir connection 408 in use, 3561 most used, centralized connection 0 in use, 7 most used
+
+fp3140-2:*************************************************************
+134 in use, 159 most used, fwd connection 235 in use, 1883 most used, dir connection 505 in use, 3292 most used, centralized connection 0 in use, 7 most used
+
+fp3140-3:*************************************************************
+141 in use, 159 most used, fwd connection 218 in use, 2849 most used, dir connection 431 in use, 5145 most used, centralized connection 0 in use, 6 most used

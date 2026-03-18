@@ -1,0 +1,14 @@
+---
+parsed_sample:
+  - unit: "fp3140-1"
+    total_rcvd: "2"
+    fwd: "0"
+    locally_processed: "100"
+  - unit: "fp3140-2"
+    total_rcvd: "392"
+    fwd: "309"
+    locally_processed: "21"
+  - unit: "fp3140-3"
+    total_rcvd: "2"
+    fwd: "0"
+    locally_processed: "100"
