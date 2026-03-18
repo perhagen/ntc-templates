@@ -50,9 +50,9 @@ Platform: cisco_ftd. Source: ftd_device_responses.yaml.
 
 ### Tabular Cluster Templates (Phase 5)
 
-- [ ] **FTD-06**: TextFSM template for `show cpu core` with NODE, CORE, CPU_5SEC, CPU_1MIN, CPU_5MIN (28 cores × 3 nodes)
-- [ ] **FTD-07**: TextFSM template for `show asp drop` with NODE, SECTION, NAME, SHORT_NAME, COUNT (row-based with Filldown)
-- [ ] **FTD-08**: TextFSM template for `show cluster resource usage` with NODE, RESOURCE, CURRENT, PEAK, LIMIT, DENIED, CONTEXT
+- [x] **FTD-06**: TextFSM template for `show cpu core` with NODE, CORE, CPU_5SEC, CPU_1MIN, CPU_5MIN (28 cores × 3 nodes)
+- [x] **FTD-07**: TextFSM template for `show asp drop` with NODE, SECTION, NAME, SHORT_NAME, COUNT (row-based with Filldown)
+- [x] **FTD-08**: TextFSM template for `show cluster resource usage` with NODE, RESOURCE, CURRENT, PEAK, LIMIT, DENIED, CONTEXT
 - [ ] **FTD-09**: TextFSM template for `show cluster info packet-distribution` with UNIT, TOTAL_RCVD, FWD, LOCALLY_PROCESSED
 - [ ] **FTD-10**: TextFSM template for `show snort tls-offload tracker` with NODE + 14 counter fields per node
 - [ ] **FTD-11**: TextFSM template for `show cluster conn count` with NODE + connection count fields (summary + per-node)
