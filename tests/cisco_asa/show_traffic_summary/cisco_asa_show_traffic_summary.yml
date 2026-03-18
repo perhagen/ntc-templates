@@ -1,0 +1,18 @@
+---
+parsed_sample:
+  - direction: "in"
+    fivemin_rate: "12000"
+    interface: "inside"
+    onemin_rate: "12500"
+  - direction: "out"
+    fivemin_rate: "14500"
+    interface: "inside"
+    onemin_rate: "15000"
+  - direction: "in"
+    fivemin_rate: "10500"
+    interface: "outside"
+    onemin_rate: "11000"
+  - direction: "out"
+    fivemin_rate: "13000"
+    interface: "outside"
+    onemin_rate: "13500"

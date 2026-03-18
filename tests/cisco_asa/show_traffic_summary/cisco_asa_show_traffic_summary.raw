@@ -1,0 +1,7 @@
+                                      Data     Data
+  Interface                         side  1 minute     5 minute
+  --------------------------------------------------------------
+  inside                              in  12500 Mbps   12000 Mbps
+                                     out  15000 Mbps   14500 Mbps
+  outside                             in  11000 Mbps   10500 Mbps
+                                     out  13500 Mbps   13000 Mbps

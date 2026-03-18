@@ -1,0 +1,20 @@
+Value Filldown INTERFACE (\S+)
+Value Required DIRECTION (in|out)
+Value ONEMIN_RATE (\d+)
+Value FIVEMIN_RATE (\d+)
+
+Start
+  ^\s*Data\s+Data -> Header
+  ^\s*$$
+  ^. -> Error
+
+Header
+  ^\s*Interface
+  ^\s*-+ -> Data
+  ^\s*$$
+
+Data
+  ^\s+${INTERFACE}\s+${DIRECTION}\s+${ONEMIN_RATE}\s+Mbps\s+${FIVEMIN_RATE}\s+Mbps -> Record
+  ^\s+${DIRECTION}\s+${ONEMIN_RATE}\s+Mbps\s+${FIVEMIN_RATE}\s+Mbps -> Record
+  ^\s*$$
+  ^. -> Error
