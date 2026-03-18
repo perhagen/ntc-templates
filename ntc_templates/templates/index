@@ -267,6 +267,8 @@ cisco_ftd_show_cluster_conn_count.textfsm, .*, cisco_ftd, sh[[ow]] cl[[uster]] c
 cisco_ftd_show_cluster_cpu_usage.textfsm, .*, cisco_ftd, sh[[ow]] cl[[uster]] cp[[u]] u[[sage]]
 cisco_ftd_show_snort_statistics.textfsm, .*, cisco_ftd, (?:cl[[uster]]\s+e[[xec]]\s+)?sh[[ow]] sn[[ort]] st[[atistics]]
 cisco_ftd_show_cluster_memory.textfsm, .*, cisco_ftd, sh[[ow]] cl[[uster]] me[[mory]]
+cisco_ftd_show_traffic_drop.textfsm, .*, cisco_ftd, sh[[ow]] tra[[ffic]] dr[[op]]
+cisco_ftd_show_interface.textfsm, .*, cisco_ftd, (?:cl[[uster]]\s+e[[xec]]\s+)?sh[[ow]] int[[erface]]
 cisco_ftd_show_asp_drop.textfsm, .*, cisco_ftd, (?:cl[[uster]]\s+e[[xec]]\s+)?sh[[ow]] as[[p]] d[[rop]]
 cisco_ftd_show_cpu_core.textfsm, .*, cisco_ftd, (?:cl[[uster]]\s+e[[xec]]\s+)?sh[[ow]] cp[[u]] co[[re]]
 cisco_ftd_show_version.textfsm, .*, cisco_ftd, sh[[ow]] ver[[sion]]

@@ -1,0 +1,8 @@
+Value DROP_RATE_1MIN (\d+)
+Value Required DROP_RATE_5MIN (\d+)
+
+Start
+  ^\s+1\s+minute\s+drop\s+rate,\s+${DROP_RATE_1MIN}\s+pkts/sec
+  ^\s+5\s+minute\s+drop\s+rate,\s+${DROP_RATE_5MIN}\s+pkts/sec -> Record
+  ^\s*$$
+  ^. -> Error

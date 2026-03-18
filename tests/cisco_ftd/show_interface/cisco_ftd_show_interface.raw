@@ -1,0 +1,49 @@
+fp3140-1(LOCAL):******************************************************
+Interface Port-channel10 "Outside", is up, line protocol is up
+  Hardware is EtherSVI, BW 20000 Mbps, DLY 1000 usec
+	MAC address 6c29.d2e6.5a35, MTU 1500
+	IP address 192.168.0.1, subnet mask 255.255.255.0
+  Traffic Statistics for "Outside":
+	1458812 packets input, 113969240 bytes
+	8604148 packets output, 9880998313 bytes
+	75319 packets dropped
+      1 minute input rate 0 pkts/sec,  12 bytes/sec
+      1 minute output rate 0 pkts/sec,  0 bytes/sec
+      1 minute drop rate, 0 pkts/sec
+      5 minute input rate 0 pkts/sec,  0 bytes/sec
+      5 minute output rate 0 pkts/sec,  0 bytes/sec
+      5 minute drop rate, 0 pkts/sec
+
+
+fp3140-2:*************************************************************
+Interface Port-channel10 "Outside", is up, line protocol is up
+  Hardware is EtherSVI, BW 20000 Mbps, DLY 1000 usec
+	MAC address 6c29.d2e6.5a35, MTU 1500
+	IP address 192.168.0.1, subnet mask 255.255.255.0
+  Traffic Statistics for "Outside":
+	1441512 packets input, 112644421 bytes
+	8504119 packets output, 9761516687 bytes
+	74641 packets dropped
+      1 minute input rate 54 pkts/sec,  4274 bytes/sec
+      1 minute output rate 319 pkts/sec,  358651 bytes/sec
+      1 minute drop rate, 3 pkts/sec
+      5 minute input rate 0 pkts/sec,  0 bytes/sec
+      5 minute output rate 0 pkts/sec,  0 bytes/sec
+      5 minute drop rate, 0 pkts/sec
+
+
+fp3140-3:*************************************************************
+Interface Port-channel10 "Outside", is up, line protocol is up
+  Hardware is EtherSVI, BW 20000 Mbps, DLY 1000 usec
+	MAC address 6c29.d2e6.5a35, MTU 1500
+	IP address 192.168.0.1, subnet mask 255.255.255.0
+  Traffic Statistics for "Outside":
+	1448216 packets input, 113149851 bytes
+	8540420 packets output, 9807254538 bytes
+	74851 packets dropped
+      1 minute input rate 0 pkts/sec,  0 bytes/sec
+      1 minute output rate 0 pkts/sec,  0 bytes/sec
+      1 minute drop rate, 0 pkts/sec
+      5 minute input rate 0 pkts/sec,  0 bytes/sec
+      5 minute output rate 0 pkts/sec,  0 bytes/sec
+      5 minute drop rate, 0 pkts/sec
