@@ -1,0 +1,10 @@
+Value Required UNIT (\S+)
+Value TOTAL_RCVD (\d+)
+Value FWD (\d+)
+Value LOCALLY_PROCESSED (\d+)
+
+Start
+  ^Unit\s+Total\s+Rcvd
+  ^${UNIT}\s+${TOTAL_RCVD}\s+${FWD}\s+${LOCALLY_PROCESSED}\s*$$ -> Record
+  ^\s*$$
+  ^. -> Error

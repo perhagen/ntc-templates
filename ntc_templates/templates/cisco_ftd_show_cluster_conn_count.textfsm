@@ -1,0 +1,17 @@
+Value Filldown NODE (\S+?)
+Value Required IN_USE (\d+)
+Value MOST_USED (\d+)
+Value FWD_IN_USE (\d+)
+Value FWD_MOST_USED (\d+)
+Value DIR_IN_USE (\d+)
+Value DIR_MOST_USED (\d+)
+Value CENTRALIZED_IN_USE (\d+)
+Value CENTRALIZED_MOST_USED (\d+)
+
+Start
+  ^Usage\s+Summary\s+In\s+${NODE}:\*+
+  ^\s*${NODE}(?:\(LOCAL\))?:\*{5,}
+  ^${IN_USE}\s+in\s+use,\s+${MOST_USED}\s+most\s+used,\s+fwd\s+connection\s+${FWD_IN_USE}\s+in\s+use,\s+${FWD_MOST_USED}\s+most\s+used,\s+dir\s+connection\s+${DIR_IN_USE}\s+in\s+use,\s+${DIR_MOST_USED}\s+most\s+used,\s+centralized\s+connection\s+${CENTRALIZED_IN_USE}\s+in\s+use,\s+${CENTRALIZED_MOST_USED}\s+most\s+used -> Record
+  ^${IN_USE}\s+in\s+use,\s+fwd\s+connection\s+${FWD_IN_USE}\s+in\s+use,\s+dir\s+connection\s+${DIR_IN_USE}\s+in\s+use,\s+centralized\s+connection\s+${CENTRALIZED_IN_USE}\s+in\s+use.* -> Record
+  ^\s*$$
+  ^. -> Error
