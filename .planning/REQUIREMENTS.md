@@ -44,8 +44,8 @@ Platform: cisco_ftd. Source: ftd_device_responses.yaml.
 
 - [x] **FTD-01**: TextFSM template for `show time` capturing UTC, LOCALTIME
 - [x] **FTD-02**: TextFSM template for `show version` with NODE, MODEL, UUID, LSP_VERSION, VDB_VERSION (bracket header format)
-- [ ] **FTD-03**: TextFSM template for `show cluster cpu usage` with NODE, CPU_5SEC, CPU_1MIN, CPU_5MIN (summary + per-node)
-- [ ] **FTD-04**: TextFSM template for `show cluster memory` with NODE, FREE_MEMORY, FREE_PERCENT, USED_MEMORY, USED_PERCENT, TOTAL_MEMORY
+- [x] **FTD-03**: TextFSM template for `show cluster cpu usage` with NODE, CPU_5SEC, CPU_1MIN, CPU_5MIN (summary + per-node)
+- [x] **FTD-04**: TextFSM template for `show cluster memory` with NODE, FREE_MEMORY, FREE_PERCENT, USED_MEMORY, USED_PERCENT, TOTAL_MEMORY
 - [x] **FTD-05**: TextFSM template for `show crypto accelerator usage` with NODE, IPSEC_SSL_CORES, IPSEC_SSL_UTILIZATION, ASYMMETRIC_CORES, ASYMMETRIC_UTILIZATION
 
 ### Tabular Cluster Templates (Phase 5)
@@ -76,7 +76,7 @@ Platform: cisco_ftd. Source: ftd_device_responses.yaml.
 - [x] **FTD-INFR-01**: All 19 FTD templates registered in index with correct ordering (longest filename first) and abbreviation syntax
 - [x] **FTD-INFR-02**: Test fixture pair (.raw + .yml) for each template using FTD output from ftd_device_responses.yaml
 - [x] **FTD-INFR-03**: All YAML fixture values quoted as strings per ntc-templates convention
-- [ ] **FTD-INFR-04**: All FTD templates pass `pytest tests/` including index order, fixture existence, and structured data validation
+- [x] **FTD-INFR-04**: All FTD templates pass `pytest tests/` including index order, fixture existence, and structured data validation
 - [x] **FTD-INFR-05**: Cluster-aware templates include NODE field identifying the source cluster node
 
 ## Out of Scope
