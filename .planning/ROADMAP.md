@@ -27,12 +27,11 @@ Decimal phases appear between their surrounding integers in numeric order.
   2. Running `parse_output` for `show conn count`, `show clock`, `show memory`, and `show cpu core` each returns correctly structured data matching mock_device_responses.yaml
   3. All five templates have index entries with correct abbreviation syntax and the index passes ordering tests (`pytest tests/test_index_order.py`)
   4. Each template has a .raw/.yml fixture pair with all YAML values quoted as strings, and `pytest tests/` passes with no failures
-**Plans**: TBD
+**Plans**: 2 plans
 
 Plans:
-- [ ] 01-01: TBD
-- [ ] 01-02: TBD
-- [ ] 01-03: TBD
+- [ ] 01-01-PLAN.md — Create show cpu, show conn count, show clock templates with index entries and test fixtures
+- [ ] 01-02-PLAN.md — Create show memory and show cpu core templates with index entries, test fixtures, and full suite validation
 
 ### Phase 2: Upstream Template Replacements
 **Goal**: Users can parse four ASA commands that had inadequate upstream templates, with output tailored to ASA 9.8(4) format
@@ -71,6 +70,6 @@ Phases execute in numeric order: 1 -> 2 -> 3
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Simple New Templates | 0/3 | Not started | - |
+| 1. Simple New Templates | 0/2 | Not started | - |
 | 2. Upstream Template Replacements | 0/2 | Not started | - |
 | 3. Pipe-Filtered Command Variants | 0/1 | Not started | - |
