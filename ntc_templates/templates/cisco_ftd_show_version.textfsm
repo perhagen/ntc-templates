@@ -5,7 +5,7 @@ Value LSP_VERSION (\S+)
 Value VDB_VERSION (\S+)
 
 Start
-  ^-+\[\s*${NODE}\s*\]-+ -> Continue
+  ^-+\[\s*${NODE}\s*\]-+
   ^Model\s+:\s+${MODEL}
   ^UUID\s+:\s+${UUID}
   ^LSP\s+version\s+:\s+${LSP_VERSION}

@@ -1,0 +1,7 @@
+---
+parsed_sample:
+  - node: "fp3140-1"
+    model: "Cisco Secure Firewall 3140 Threat Defense (80) Version 7.2.3 (Build 77)"
+    uuid: "d57df0aa-fc43-11ed-b514-efbf30c6a94c"
+    lsp_version: "lsp-rel-20230530-2006"
+    vdb_version: "353"

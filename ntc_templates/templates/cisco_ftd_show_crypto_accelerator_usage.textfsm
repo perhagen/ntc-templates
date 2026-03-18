@@ -1,11 +1,11 @@
-Value Filldown NODE (\S+)
+Value Filldown NODE (\S+?)
 Value Required IPSEC_SSL_CORES (\d+)
 Value IPSEC_SSL_UTILIZATION ([\d.]+)
 Value ASYMMETRIC_CORES (\d+)
 Value ASYMMETRIC_UTILIZATION ([\d.]+)
 
 Start
-  ^\s*${NODE}(?:\(LOCAL\))?:\*{5,} -> Continue
+  ^\s*${NODE}(?:\(LOCAL\))?:\*{5,}
   ^${IPSEC_SSL_CORES}\s+IPSec/SSL\s+crypto\s+cores,\s+utilization\s+${IPSEC_SSL_UTILIZATION}%
   ^${ASYMMETRIC_CORES}\s+Asymmetric\s+crypto\s+cores,\s+utilization\s+${ASYMMETRIC_UTILIZATION}% -> Record
   ^\s*$$

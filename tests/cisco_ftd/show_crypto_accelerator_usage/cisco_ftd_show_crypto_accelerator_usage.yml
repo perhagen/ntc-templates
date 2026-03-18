@@ -1,0 +1,17 @@
+---
+parsed_sample:
+  - node: "fp3140-1"
+    ipsec_ssl_cores: "64"
+    ipsec_ssl_utilization: "18.8"
+    asymmetric_cores: "80"
+    asymmetric_utilization: "3.8"
+  - node: "fp3140-2"
+    ipsec_ssl_cores: "64"
+    ipsec_ssl_utilization: "12.2"
+    asymmetric_cores: "80"
+    asymmetric_utilization: "2.5"
+  - node: "fp3140-3"
+    ipsec_ssl_cores: "64"
+    ipsec_ssl_utilization: "8.8"
+    asymmetric_cores: "80"
+    asymmetric_utilization: "2.5"
