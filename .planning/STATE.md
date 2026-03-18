@@ -3,11 +3,11 @@ gsd_state_version: 1.0
 milestone: v2.0
 milestone_name: FTD Cluster Templates
 status: active
-stopped_at: Defining requirements
-last_updated: "2026-03-18T07:00:00.000Z"
-last_activity: 2026-03-18 -- Milestone v2.0 started
+stopped_at: Ready for Phase 4 planning
+last_updated: "2026-03-18T08:00:00.000Z"
+last_activity: 2026-03-18 -- Research, requirements, and roadmap complete
 progress:
-  total_phases: 0
+  total_phases: 4
   completed_phases: 0
   total_plans: 0
   completed_plans: 0
@@ -21,14 +21,14 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-18)
 
 **Core value:** Every ASA and FTD health/performance command used by get-asa-stats has a working TextFSM template with validated test coverage.
-**Current focus:** Defining v2.0 requirements — FTD Cluster Templates
+**Current focus:** v2.0 FTD Cluster Templates — ready for Phase 4 planning
 
 ## Current Position
 
-Phase: Not started (defining requirements)
+Phase: 4 (FTD Foundation Templates) — not yet planned
 Plan: —
-Status: Defining requirements
-Last activity: 2026-03-18 — Milestone v2.0 started
+Status: Ready for planning
+Last activity: 2026-03-18 — Research, requirements, and roadmap complete
 
 Progress: [░░░░░░░░░░] 0%
 
@@ -55,20 +55,24 @@ Decisions are logged in PROJECT.md Key Decisions table.
 Recent decisions affecting current work:
 
 - v1.0 complete: 12 ASA templates, 4763 tests passing
-- v2.0 started: 20 FTD cluster templates from ftd_device_responses.yaml
-- Platform: cisco_ftd (new, no upstream templates exist)
+- v2.0 started: 19 unique FTD templates (20 commands, port-channel shares one)
+- Platform: cisco_ftd (already registered, 1 existing template)
+- 4 FTD phases: Foundation (5) → Tabular (6) → Multi-Section (4) → Complex (4)
+- Cluster exec dropped from template names (handled via index regex)
+- Filldown NODE is foundational pattern for cluster-aware templates
+- show version uses bracket header format (different from standard cluster headers)
 - .venv with python3.14 available for test execution
 
 ### Pending Todos
 
-None yet.
+None.
 
 ### Blockers/Concerns
 
-None yet.
+None.
 
 ## Session Continuity
 
-Last session: 2026-03-18T07:00:00.000Z
-Stopped at: Defining requirements
+Last session: 2026-03-18T08:00:00.000Z
+Stopped at: Ready for Phase 4 planning
 Resume file: None

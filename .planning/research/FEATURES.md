@@ -1,456 +1,335 @@
-# Feature Landscape: ASA/FTD TextFSM Template Fields
+# Features Research — v2.0 FTD Cluster Templates
 
-**Domain:** TextFSM templates for Cisco ASA health monitoring commands
-**Researched:** 2026-03-17
-**Source:** `mock_device_responses.yaml` from get-asa-stats, existing upstream ntc-templates
-
-## Overview
-
-This document defines the fields each TextFSM template must capture, classified as table stakes (required for health monitoring) vs nice-to-have (useful but not blocking). Field names follow ntc-templates conventions: UPPER_SNAKE_CASE in TextFSM Value declarations, lower_snake_case in YAML test fixtures.
-
-All field recommendations are derived directly from the actual ASA 9.8(4) command output in `mock_device_responses.yaml`.
+**Focus:** Per-command field specifications and parsing analysis for 20 FTD commands
+**Source:** `/Users/phagen/src/get-asa-stats/ftd_device_responses.yaml`
+**Platform:** Cisco Secure Firewall 3140 Threat Defense v7.2.3, 3-node cluster
 
 ---
 
-## Command 1: `show version`
+## Command Analysis Summary
 
-**Existing upstream template:** YES (replace -- upstream misses RAM/CPU fields needed for hardware inventory)
-**Output type:** Single record (one row)
+| # | Command | Template Name | Cluster | Complexity | Records/Node |
+|---|---------|---------------|---------|------------|--------------|
+| 1 | show version | cisco_ftd_show_version | per-node only | LOW | 1 |
+| 2 | show time | cisco_ftd_show_time | none | LOW | 1 |
+| 3 | cluster exec show asp drop | cisco_ftd_show_asp_drop | per-node only | MEDIUM | multi-row |
+| 4 | show cluster cpu usage | cisco_ftd_show_cluster_cpu_usage | summary + per-node | LOW | 1 |
+| 5 | cluster exec show cpu core | cisco_ftd_show_cpu_core | per-node only | MEDIUM | multi-row |
+| 6 | cluster exec show asp inspect-dp snort | cisco_ftd_show_asp_inspect_dp_snort | per-node only | MEDIUM | multi-row |
+| 7 | show cluster memory | cisco_ftd_show_cluster_memory | summary + per-node | LOW | 1 |
+| 8 | cluster exec show snort statistics | cisco_ftd_show_snort_statistics | per-node only | MEDIUM | 1 |
+| 9 | show cluster resource usage | cisco_ftd_show_cluster_resource_usage | summary + per-node | MEDIUM | multi-row |
+| 10 | show cluster info packet-distribution | cisco_ftd_show_cluster_info_packet_distribution | tabular | LOW | multi-row |
+| 11 | show cluster info load-monitor | cisco_ftd_show_cluster_info_load_monitor | unit mapping + intervals | HIGH | multi-row |
+| 12 | show cluster info health | cisco_ftd_show_cluster_info_health | matrix format | HIGH | multi-row |
+| 13 | show cluster conn count | cisco_ftd_show_cluster_conn_count | summary + per-node | MEDIUM | 1 |
+| 14 | cluster exec show route | cisco_ftd_show_route | per-node only | LOW | multi-row |
+| 15 | cluster exec show snort tls-offload tracker | cisco_ftd_show_snort_tls_offload_tracker | per-node only | LOW | 1 |
+| 16 | cluster exec show crypto accelerator statistics | cisco_ftd_show_crypto_accelerator_statistics | per-node only | VERY HIGH | multi-row |
+| 17 | cluster exec show crypto accelerator usage | cisco_ftd_show_crypto_accelerator_usage | per-node only | LOW | multi-row |
+| 18 | show traffic \| include drop | cisco_ftd_show_traffic_drop | none | LOW | multi-row |
+| 19 | cluster exec show interface port-channel 10 | cisco_ftd_show_interface | per-node only | MEDIUM | 1 |
+| 20 | cluster exec show interface port-channel 20 | (same as #19) | per-node only | MEDIUM | 1 |
 
-### Table Stakes Fields
-
-| Field | Data Type | Example Value | Why Required |
-|-------|-----------|---------------|-------------|
-| `VERSION` | String | `9.8(4)` | Software version identification |
-| `UPTIME` | String | `180 days 5 hours` | Primary health metric |
-| `HOSTNAME` | String | `cisco-asa` | Device identification |
-| `HARDWARE` | String | `ASA5525, 8192 MB RAM, CPU Xeon E5 series 2400 MHz, 1 CPU (8 cores)` | Hardware inventory |
-| `IMAGE` | String | `disk0:/asa984-smp-k8.bin` | Running image path |
-
-### Nice-to-Have Fields
-
-| Field | Data Type | Example Value | Notes |
-|-------|-----------|---------------|-------|
-| `DEVICE_MGR_VERSION` | String | `7.8(2)` | ASDM version |
-| `COMPILE_DATE` | String | `12-Jun-18` | Build date |
-| `FLASH` | String | `8192MB` | Flash size |
-| `INTERFACES` | List | `['Management0/0', 'GigabitEthernet0/0', ...]` | Interface inventory |
-| `SERIAL` | List | `['ABC123']` | Asset tracking |
-| `RAM` | String | `8192 MB` | Parsed from HARDWARE line; useful if consumer wants numeric memory |
-| `CPU_COUNT` | String | `1` | Parsed from HARDWARE line |
-| `CPU_CORES` | String | `8` | Parsed from HARDWARE line |
-
-### Design Decision: RAM/CPU Sub-Parsing
-
-The upstream template captures `HARDWARE` as a single blob. For health monitoring, consider parsing the Hardware line into sub-fields (`RAM`, `CPU_COUNT`, `CPU_CORES`). However, this adds template complexity for fields already available via `show memory` and `show cpu core`. **Recommendation:** Keep `HARDWARE` as-is; get RAM/CPU from dedicated commands.
+**19 unique templates** (port-channel 10 and 20 share one template).
 
 ---
 
-## Command 2: `show clock`
+## Per-Command Detail
 
-**Existing upstream template:** NO (new template)
-**Output type:** Single record (one row)
+### 1. show version
 
-### Table Stakes Fields
+**Output:** Per-node blocks with `----[ fp3140-N ]----` headers (note: different header format from other commands).
 
-| Field | Data Type | Example Value | Why Required |
-|-------|-----------|---------------|-------------|
-| `TIME` | String | `18:20:45.123` | Current device time |
-| `TIMEZONE` | String | `UTC` | Time zone context |
-| `DAY_OF_WEEK` | String | `Thu` | Part of timestamp |
-| `MONTH` | String | `Feb` | Part of timestamp |
-| `DAY` | String | `13` | Part of timestamp |
-| `YEAR` | String | `2026` | Part of timestamp |
+**Fields:**
+- NODE — cluster node name (from header)
+- MODEL — full model string including version
+- UUID — device UUID
+- LSP_VERSION — LSP release version
+- VDB_VERSION — VDB version number
 
-### Nice-to-Have Fields
+**Parsing:** Simple key-value pairs with ` : ` delimiter. One record per node.
 
-None. The clock output is simple enough that all fields are table stakes.
+### 2. show time
 
-### Data Type Note
+**Output:** Two lines — UTC and Localtime. No cluster headers.
 
-Parse as strings, not datetime objects. TextFSM outputs strings; the consumer can assemble a datetime if needed. Keeping separate fields gives the consumer maximum flexibility.
+**Fields:**
+- UTC — full UTC timestamp string
+- LOCALTIME — full local timestamp string
+
+**Parsing:** Simplest template. Two regex matches, single record at EOF. No cluster awareness.
+
+### 3. cluster exec show asp drop
+
+**Output:** Per-node blocks with `fp3140-N(LOCAL)?:\*+` headers. Each node has Frame drop and Flow drop sections with "Last clearing" lines.
+
+**Fields:**
+- NODE — cluster node name (Filldown)
+- SECTION — "Frame drop" or "Flow drop" (Filldown)
+- NAME — drop reason description
+- SHORT_NAME — parenthesized abbreviation
+- COUNT — drop count
+
+**Parsing:** Row-based with Filldown for NODE and SECTION. Same pattern as v1.0 `cisco_asa_show_asp_drop`. Empty sections (Flow drop) produce no records.
+
+### 4. show cluster cpu usage
+
+**Output:** Summary block + per-node blocks. Each has `CPU Utilization for 5 seconds = N%; 1 minute: N% 5 minutes: N%`.
+
+**Fields:**
+- NODE — "Summary" or node name (Filldown)
+- CPU_5SEC — 5-second utilization percentage
+- CPU_1MIN — 1-minute utilization percentage
+- CPU_5MIN — 5-minute utilization percentage
+
+**Parsing:** Single regex per block with three captures. One record per block.
+
+### 5. cluster exec show cpu core
+
+**Output:** Per-node blocks. Each has a header row `Core   5 sec  1 min  5 min` followed by rows like `Core 0  14.2%  1.7%  0.4%`.
+
+**Fields:**
+- NODE — cluster node name (Filldown)
+- CORE — core number
+- CPU_5SEC — 5-second percentage
+- CPU_1MIN — 1-minute percentage
+- CPU_5MIN — 5-minute percentage
+
+**Parsing:** Tabular multi-row. One record per core per node. 28 cores × 3 nodes = 84 records.
+
+### 6. cluster exec show asp inspect-dp snort
+
+**Output:** Per-node blocks. Each has a header `Id Pid  Cpu-Usage  Conns  Segs/Pkts  Status` followed by instance rows and a Summary row.
+
+**Fields:**
+- NODE — cluster node name (Filldown)
+- ID — instance ID
+- PID — process ID
+- CPU_TOTAL — total CPU percentage
+- CPU_USR — user CPU percentage
+- CPU_SYS — system CPU percentage
+- CONNS — connection count
+- SEGS_PKTS — segments/packets count
+- STATUS — instance status (READY, etc.)
+
+**Parsing:** Tabular with CPU usage broken into `tot (usr | sys)` sub-fields. Summary row at end of each node block. 32 instances + 1 summary per node.
+
+### 7. show cluster memory
+
+**Output:** Summary block + per-node blocks. Each has Free/Used/Total memory lines.
+
+**Fields:**
+- NODE — "Summary" or node name (Filldown)
+- FREE_MEMORY — free bytes
+- FREE_PERCENT — free percentage
+- USED_MEMORY — used bytes
+- USED_PERCENT — used percentage
+- TOTAL_MEMORY — total bytes
+
+**Parsing:** Three regex matches per block. One record per block. Summary + 3 nodes = 4 records.
+
+### 8. cluster exec show snort statistics
+
+**Output:** Per-node blocks. Each has Packet Counters, Flow Counters, and Miscellaneous Counters sections.
+
+**Fields:**
+- NODE — cluster node name (Filldown)
+- PASSED_PACKETS, BLOCKED_PACKETS, INJECTED_PACKETS, BYPASSED_SNORT_DOWN, BYPASSED_SNORT_BUSY
+- FAST_FORWARDED_FLOWS, BLACKLISTED_FLOWS
+- START_OF_FLOW, END_OF_FLOW, DENIED_FLOW, FRAMES_FWD_BEFORE_DROP, INJECT_DROPPED
+- TCP_ACK_BYPASS, TCP_META_ACK, PORTSCAN_EVENTS, DECODE_OPTIMIZED, DECODE_LEGACY
+
+**Parsing:** Key-value pairs across 3 sections. One record per node (many fields). All counters are simple integer values with leading whitespace.
+
+### 9. show cluster resource usage
+
+**Output:** Summary block (16 resources) + per-node blocks (6 resources each). Tabular with columns: Resource, Current, Peak, Limit, Denied, Context.
+
+**Fields:**
+- NODE — "Summary" or node name (Filldown)
+- RESOURCE — resource name (Required)
+- CURRENT — current value
+- PEAK — peak value or "N/A"
+- LIMIT — limit value, "N/A", or "unlimited"
+- DENIED — denied count
+- CONTEXT — context name
+
+**Parsing:** Tabular multi-row. Same pattern as v1.0 `cisco_asa_show_resource_usage`. Variable row count per block.
+
+### 10. show cluster info packet-distribution
+
+**Output:** Simple 3-column table with header: `Unit  Total Rcvd (pkt/sec)  Fwd (pkt/sec)  Locally Processed (%)`.
+
+**Fields:**
+- UNIT — node name
+- TOTAL_RCVD — total received packets/sec
+- FWD — forwarded packets/sec
+- LOCALLY_PROCESSED — local processing percentage
+
+**Parsing:** Simple tabular. No cluster headers — data is inherently per-node. 3 rows.
+
+### 11. show cluster info load-monitor
+
+**Output:** Unit name mapping section (`ID  Unit Name`), then two interval tables: "Last interval" and "Average of last 30 intervals". Each table has columns: Unit, Connections, Buffer drops, Memory usage, CPU usage.
+
+**Fields:**
+- UNIT_ID — numeric unit ID
+- UNIT_NAME — node name (from mapping section)
+- INTERVAL — "Last interval" or "Average of last 30 intervals" (Filldown)
+- CONNECTIONS — connection count
+- BUFFER_DROPS — buffer drop count
+- MEMORY_USAGE — memory usage value
+- CPU_USAGE — CPU usage value
+
+**Parsing:** Complex — two-pass or multi-state. Unit mapping at top, then two tables referencing unit IDs. May need separate state for mapping vs data.
+
+### 12. show cluster info health
+
+**Output:** Member ID mapping, interface status matrix, unit overall health, service health matrix, cluster overall health.
+
+**Fields:**
+- Multiple record types or a wide flat record:
+  - Member mapping: ID, NAME, IS_LOCAL
+  - Interface health: INTERFACE, and per-node status columns
+  - Unit health: per-node overall status
+  - Service health: SERVICE, MONITOR_STATUS, and per-node status columns
+  - CLUSTER_OVERALL — cluster-wide health
+
+**Parsing:** HIGH complexity. Matrix format with variable columns matching member count. May need multi-state FSM or creative approach. Consider what get-asa-stats actually needs from this output.
+
+### 13. show cluster conn count
+
+**Output:** Summary line + per-node lines. Each line has inline comma-separated stats.
+
+Summary format: `421 in use, fwd connection 668 in use, dir connection 1344 in use, centralized connection 0 in use (Cluster-wide aggregated)`
+
+Per-node format: `146 in use, 147 most used, fwd connection 215 in use, 1990 most used, dir connection 408 in use, 3561 most used, centralized connection 0 in use, 7 most used`
+
+**Fields:**
+- NODE — "Summary" or node name (Filldown)
+- CONNS_IN_USE — connection count
+- CONNS_MOST_USED — most used (per-node only)
+- FWD_IN_USE — forwarded connection count
+- FWD_MOST_USED — most used (per-node only)
+- DIR_IN_USE — director connection count
+- DIR_MOST_USED — most used (per-node only)
+- CENTRALIZED_IN_USE — centralized connection count
+- CENTRALIZED_MOST_USED — most used (per-node only)
+
+**Parsing:** Single-line regex per block. Summary has fewer fields than per-node.
+
+### 14. cluster exec show route
+
+**Output:** Per-node blocks. Each has route code legend header, "Gateway of last resort" line, then route entries. In sample data, no actual routes are present.
+
+**Fields:**
+- NODE — cluster node name (Filldown)
+- PROTOCOL — route protocol code
+- NETWORK — destination network
+- MASK — subnet mask or prefix length
+- NEXT_HOP — next hop IP
+- INTERFACE — outgoing interface
+- METRIC — route metric
+- AD — administrative distance
+
+**Parsing:** Standard routing table parser. Empty in sample but template must handle routes when present. Reference existing `cisco_asa_show_route` template.
+
+### 15. cluster exec show snort tls-offload tracker
+
+**Output:** Per-node blocks. Key-value pairs with wide spacing.
+
+**Fields:**
+- NODE — cluster node name (Filldown)
+- TOTAL_CONNECTION, TOTAL_RSA_KEY_EXCHANGE_2K, TOTAL_CIPHER_SUITE_ENCR_AES
+- TOTAL_CIPHER_SUITE_HASH_SHA1, TOTAL_CKE_PMS_DECRYPTED
+- TOTAL_RECORD_DECRYPTED, TOTAL_RECORD_ENCRYPTED
+- TOTAL_CONNECTION_W_DUR — includes duration threshold in parens
+- AVG_CONNECTION_DURATION, AVG_HANDSHAKE_TIME, AVG_CKE_PMS_DECRYPT_TIME
+- CONCURRENT_CONNECTION, CPS_ATTEMPTED, CPS_COMPLETED
+
+**Parsing:** Simple key-value. One record per node. 14 fields per record.
+
+### 16. cluster exec show crypto accelerator statistics
+
+**Output:** Per-node blocks. Each node has: Capability section, Global Statistics, then per-Accelerator sections (Accelerator 0, 1). Each accelerator has nested subsections: Input/Output/Offloaded statistics, DH/RSA/ECDSA/EDDSA/SSL/RNG/HMAC statistics.
+
+**Fields (Global):**
+- NODE, SUPPORTS_HW_CRYPTO, TLS_OFFLOAD_MODE, SUPPORTS_MODULAR_HW, MAX_ACCELERATORS
+- MAX_CRYPTO_THROUGHPUT, MAX_CRYPTO_CONNECTIONS, ACTIVE_ACCELERATORS, NON_OP_ACCELERATORS
+- GLOBAL_INPUT_PACKETS, GLOBAL_INPUT_BYTES, GLOBAL_OUTPUT_PACKETS, GLOBAL_OUTPUT_ERROR_PACKETS, GLOBAL_OUTPUT_BYTES
+
+**Fields (Per-Accelerator):**
+- ACCELERATOR_ID, STATUS, ENGINE_TYPE, SLOT, ACTIVE_TIME, TOTAL_TRANSFORMS, TOTAL_DROPPED
+- Plus 30+ sub-fields for Input/Output/DH/RSA/ECDSA/EDDSA/SSL/RNG/HMAC stats
+
+**Parsing:** VERY HIGH complexity. Deeply hierarchical with [Section] headers. ~140 lines per node, ~420 lines total. Consider: does get-asa-stats need ALL fields or just Global Statistics + key accelerator metrics?
+
+### 17. cluster exec show crypto accelerator usage
+
+**Output:** Per-node blocks. Two lines per node: IPSec/SSL cores + Asymmetric cores.
+
+**Fields:**
+- NODE — cluster node name (Filldown)
+- IPSEC_SSL_CORES — number of IPSec/SSL crypto cores
+- IPSEC_SSL_UTILIZATION — utilization percentage
+- ASYMMETRIC_CORES — number of asymmetric crypto cores
+- ASYMMETRIC_UTILIZATION — utilization percentage
+
+**Parsing:** Simple. Two regex matches per node. One record per node.
+
+### 18. show traffic | include drop
+
+**Output:** Flat list of alternating 1-minute and 5-minute drop rate lines. No cluster headers. No interface identification in filtered output.
+
+**Fields:**
+- ONE_MIN_DROP_RATE — 1-minute drop rate in pkts/sec
+- FIVE_MIN_DROP_RATE — 5-minute drop rate in pkts/sec
+
+**Parsing:** Pairs of lines. Each pair is one interface's drop rates. 12 pairs in sample = 12 records. Needs synthetic command name `show traffic drop`.
+
+**Note:** Without interface names in filtered output, records are positional only. May need to just capture all rates as a flat list.
+
+### 19-20. cluster exec show interface port-channel 10/20
+
+**Output:** Per-node blocks. Each has interface status, hardware info, MAC/MTU/IP, traffic statistics with packet/byte counters and rate lines.
+
+**Fields:**
+- NODE — cluster node name (Filldown)
+- INTERFACE — interface name (e.g., "Port-channel10")
+- NAMEIF — interface nameif (e.g., "Outside")
+- STATUS — link status
+- LINE_PROTOCOL — line protocol status
+- HARDWARE — hardware type
+- BANDWIDTH — bandwidth in Mbps
+- DELAY — delay in usec
+- MAC_ADDRESS — MAC address
+- MTU — MTU value
+- IP_ADDRESS — IP address
+- SUBNET_MASK — subnet mask
+- PACKETS_INPUT, BYTES_INPUT — input counters
+- PACKETS_OUTPUT, BYTES_OUTPUT — output counters
+- PACKETS_DROPPED — dropped packet count
+- INPUT_RATE_1MIN, INPUT_BYTES_1MIN — 1-minute input rates
+- OUTPUT_RATE_1MIN, OUTPUT_BYTES_1MIN — 1-minute output rates
+- DROP_RATE_1MIN — 1-minute drop rate
+- INPUT_RATE_5MIN, INPUT_BYTES_5MIN — 5-minute input rates
+- OUTPUT_RATE_5MIN, OUTPUT_BYTES_5MIN — 5-minute output rates
+- DROP_RATE_5MIN — 5-minute drop rate
+
+**Parsing:** One template handles both port-channel 10 and 20. Multi-field single record per node. Similar to v1.0 `cisco_asa_show_interface` but with cluster NODE field.
 
 ---
 
-## Command 3: `show resource usage detail | i Resource|memory`
+## Complexity Distribution
 
-**Existing upstream template:** Partial (upstream `show_resource_usage` template works for the tabular format but the pipe-filtered variant shows only memory rows with the header)
-**Output type:** Multiple records (one per context with memory data)
+- **LOW (8):** show_version, show_time, show_cluster_cpu_usage, show_cluster_memory, show_cluster_info_packet_distribution, show_route, show_snort_tls_offload_tracker, show_crypto_accelerator_usage
+- **MEDIUM (7):** show_asp_drop, show_cpu_core, show_asp_inspect_dp_snort, show_snort_statistics, show_cluster_resource_usage, show_cluster_conn_count, show_interface
+- **HIGH (3):** show_cluster_info_load_monitor, show_cluster_info_health, show_traffic_drop (unique format)
+- **VERY HIGH (1):** show_crypto_accelerator_statistics
 
-### Table Stakes Fields
+## Phase Grouping Recommendation
 
-| Field | Data Type | Example Value | Why Required |
-|-------|-----------|---------------|-------------|
-| `RESOURCE` | String | `memory(bytes)` | Resource type identifier |
-| `CURRENT` | String | `2147483648` | Current memory usage in bytes |
-| `PEAK` | String | `2684354560` | Peak memory usage |
-| `LIMIT` | String | `4294967296` | Memory limit (0 = unlimited for non-System) |
-| `DENIED` | String | `0` | Denied allocation count |
-| `CONTEXT` | String | `System` | Context name |
-
-### Nice-to-Have Fields
-
-None. This is a filtered view of `show resource usage` -- all columns are essential.
-
-### Design Decision: Template Reuse
-
-The pipe-filtered output (`| i Resource|memory`) produces the same tabular format as `show resource usage` -- just fewer rows. The existing upstream `show_resource_usage` template should parse this output correctly since it matches on the `Resource Current Peak Limit Denied Context` header line and then captures rows. **Recommendation:** Reuse the `show_resource_usage` template via index entry aliasing, or create a minimal wrapper. Test with the filtered output to confirm.
-
----
-
-## Command 4: `show memory`
-
-**Existing upstream template:** NO (new template)
-**Output type:** Single record (one row)
-
-### Table Stakes Fields
-
-| Field | Data Type | Example Value | Why Required |
-|-------|-----------|---------------|-------------|
-| `FREE_MEMORY` | String | `4294967296` | Available memory in bytes |
-| `FREE_MEMORY_PERCENT` | String | `66` | Percentage free |
-| `USED_MEMORY` | String | `2147483648` | Consumed memory in bytes |
-| `USED_MEMORY_PERCENT` | String | `34` | Percentage used |
-| `TOTAL_MEMORY` | String | `6442450944` | Total memory in bytes |
-
-### Nice-to-Have Fields
-
-| Field | Data Type | Example Value | Notes |
-|-------|-----------|---------------|-------|
-| `TOTAL_MEMORY_PERCENT` | String | `100` | Always 100%; only include for completeness |
-
-### Data Type Note
-
-Capture numeric values as strings (TextFSM convention). The consumer casts to int. The percentages appear in the output without the `%` sign in the numeric portion -- capture the number only, not the `%` or parentheses.
-
----
-
-## Command 5: `show cpu`
-
-**Existing upstream template:** NO (new template)
-**Output type:** Single record (one row)
-
-### Table Stakes Fields
-
-| Field | Data Type | Example Value | Why Required |
-|-------|-----------|---------------|-------------|
-| `CPU_5SEC` | String | `15` | 5-second CPU utilization % |
-| `CPU_1MIN` | String | `12` | 1-minute CPU utilization % |
-| `CPU_5MIN` | String | `10` | 5-minute CPU utilization % |
-
-### Nice-to-Have Fields
-
-None. This is the entire output -- three values from one line.
-
-### Template Complexity Note
-
-This is the simplest template in the set. Single line, three captures. Good candidate for first implementation to validate the development workflow.
-
----
-
-## Command 6: `show cpu core`
-
-**Existing upstream template:** NO (new template)
-**Output type:** Multiple records (one per core)
-
-### Table Stakes Fields
-
-| Field | Data Type | Example Value | Why Required |
-|-------|-----------|---------------|-------------|
-| `CORE` | String | `0` | Core identifier |
-| `CPU_5SEC` | String | `18` | 5-second utilization per core |
-| `CPU_1MIN` | String | `15` | 1-minute utilization per core |
-| `CPU_5MIN` | String | `12` | 5-minute utilization per core |
-
-### Nice-to-Have Fields
-
-None. All fields are essential for per-core monitoring.
-
-### Relationship to Command 5
-
-`show cpu` gives aggregate; `show cpu core` gives per-core breakdown. The field names for the utilization percentages (`CPU_5SEC`, `CPU_1MIN`, `CPU_5MIN`) should be identical between both templates for consumer consistency. The `CORE` field distinguishes records.
-
----
-
-## Command 7: `show asp drop`
-
-**Existing upstream template:** YES (replace -- upstream uses hardcoded per-drop-reason fields which is brittle)
-**Output type:** Multiple records (one per drop reason) **OR** single record with named fields
-
-### Design Decision: Row-Based vs Column-Based
-
-The upstream template uses a **column-based** approach: every known drop reason gets its own named Value (e.g., `ACL_DROP`, `BAD_TCP_CKSUM`, `SECURITY_FAILED`). This means:
-- 117 Value declarations for known drop reasons
-- Any new/unknown drop reason triggers an Error state
-- Single record output (one giant row with mostly empty fields)
-
-**Recommendation for this project:** Use a **row-based** approach instead:
-
-| Field | Data Type | Example Value | Why |
-|-------|-----------|---------------|-----|
-| `SECTION` | String | `Frame drop` or `Flow drop` | Which section the drop belongs to |
-| `REASON_DESCRIPTION` | String | `Flow is denied by configured rule` | Human-readable reason |
-| `REASON_CODE` | String | `acl-drop` | Machine-parseable short code |
-| `COUNT` | String | `1234` | Drop count |
-
-Plus a separate capture for metadata:
-
-| Field | Data Type | Example Value | Why |
-|-------|-----------|---------------|-----|
-| `LAST_CLEARED` | String | `08:23:45 UTC Jan 15 2026 by enable_15` | When counters were last cleared |
-
-### Why Row-Based is Better
-
-1. **Future-proof:** New drop reasons appear automatically without template changes
-2. **Simpler template:** ~10 lines of TextFSM vs ~250 lines
-3. **Cleaner output:** Only non-zero drops appear as records
-4. **Matches the actual data structure:** The output IS a list of reason+count pairs
-
-### Risk
-
-The upstream test fixtures use the column-based format. Switching to row-based means the test fixture YAML structure changes completely. Since this is a private fork that replaces upstream templates, this is acceptable.
-
----
-
-## Command 8: `show interface` (with traffic stats)
-
-**Existing upstream template:** YES (replace -- upstream captures rate fields but may not match the exact output format from ASA 9.8(4))
-**Output type:** Multiple records (one per interface, but get-asa-stats calls it per-interface)
-
-### Table Stakes Fields (Health Monitoring Focus)
-
-| Field | Data Type | Example Value | Why Required |
-|-------|-----------|---------------|-------------|
-| `INTERFACE` | String | `Ethernet2/1` | Interface identifier |
-| `INTERFACE_ZONE` | String | `` (empty in mock) | Security zone/nameif |
-| `LINK_STATUS` | String | `up` | Physical link state |
-| `PROTOCOL_STATUS` | String | `up` | Protocol state |
-| `BANDWIDTH` | String | `10000 Mbps` | Configured bandwidth |
-| `MAC_ADDRESS` | String | `70b3.17ff.6541` | Interface MAC |
-| `MTU` | String | `1500` | MTU setting |
-| `INPUT_PACKETS` | String | `8388608` | Total input packet counter (hardware level) |
-| `INPUT_BYTES` | String | `5368709120` | Total input byte counter (hardware level) |
-| `OUTPUT_PACKETS` | String | `12345678` | Total output packet counter (hardware level) |
-| `OUTPUT_BYTES` | String | `8589934592` | Total output byte counter (hardware level) |
-| `ONEMIN_IN_PPS` | String | `25000000` | 1-min input packets/sec |
-| `ONEMIN_IN_RATE` | String | `12500000000` | 1-min input bytes/sec |
-| `ONEMIN_OUT_PPS` | String | `30000000` | 1-min output packets/sec |
-| `ONEMIN_OUT_RATE` | String | `15000000000` | 1-min output bytes/sec |
-| `ONEMIN_DROP_RATE` | String | `100` | 1-min drop rate pkts/sec |
-| `FIVEMIN_IN_PPS` | String | `24000000` | 5-min input packets/sec |
-| `FIVEMIN_IN_RATE` | String | `12000000000` | 5-min input bytes/sec |
-| `FIVEMIN_OUT_PPS` | String | `29000000` | 5-min output packets/sec |
-| `FIVEMIN_OUT_RATE` | String | `14500000000` | 5-min output bytes/sec |
-| `FIVEMIN_DROP_RATE` | String | `95` | 5-min drop rate pkts/sec |
-
-### Nice-to-Have Fields
-
-| Field | Data Type | Example Value | Notes |
-|-------|-----------|---------------|-------|
-| `HARDWARE_TYPE` | String | `i82599 rev03` | NIC chipset |
-| `DUPLEX` | String | `Full-duplex` | Duplex mode |
-| `SPEED` | String | `10000 Mbps` | Negotiated speed |
-| `IP_ADDRESS` | String | (unassigned) | IP if configured |
-| `NETMASK` | String | (unassigned) | Subnet mask |
-| `NO_BUFFER` | String | `0` | No buffer counter |
-| `INPUT_ERRORS` | String | `0` | Input error counter |
-| `CRC` | String | `0` | CRC error counter |
-| `OUTPUT_ERRORS` | String | `0` | Output error counter |
-| `COLLISIONS` | String | `0` | Collision counter |
-| `TRAFFIC_INPUT_PACKETS` | String | `8388608` | Traffic Statistics section input packets |
-| `TRAFFIC_INPUT_BYTES` | String | `4294967296` | Traffic Statistics section input bytes |
-| `TRAFFIC_OUTPUT_PACKETS` | String | `12345678` | Traffic Statistics section output packets |
-| `TRAFFIC_OUTPUT_BYTES` | String | `7516192768` | Traffic Statistics section output bytes |
-| `TRAFFIC_DROPPED` | String | `123456` | Traffic Statistics section dropped packets |
-
-### Key Observation
-
-The `show interface` output has TWO sets of counters: hardware-level counters at the top and "Traffic Statistics" counters in the middle. The rate fields (1-min, 5-min) appear in the Traffic Statistics section. The upstream template already captures the rate fields. The hardware-level packet/byte counters are NOT captured by upstream. For health monitoring, the rate fields matter most.
-
-### Upstream Compatibility Note
-
-The upstream template already defines `ONEMIN_IN_PPS`, `ONEMIN_IN_RATE`, etc. These field names should be preserved for compatibility. The upstream template also handles tunnel interfaces, port-channels, and VLANs -- since get-asa-stats only queries specific physical interfaces, simplification is possible but maintaining broader compatibility costs little.
-
----
-
-## Command 9: `show traffic | i 1 minute|Data|side`
-
-**Existing upstream template:** NO (new template, pipe-filtered)
-**Output type:** Multiple records (one per interface+direction pair)
-
-### Table Stakes Fields
-
-| Field | Data Type | Example Value | Why Required |
-|-------|-----------|---------------|-------------|
-| `INTERFACE` | String | `inside` | Interface nameif |
-| `DIRECTION` | String | `in` | Traffic direction |
-| `ONEMIN_RATE` | String | `12500` | 1-minute rate in Mbps |
-| `FIVEMIN_RATE` | String | `12000` | 5-minute rate in Mbps |
-
-### Nice-to-Have Fields
-
-None. The filtered output is already minimal.
-
-### Parsing Challenge
-
-The output format is unusual -- the interface name appears on the first line with `in` direction, and the `out` direction appears on the next line without repeating the interface name. This requires a TextFSM state machine that carries the interface name forward:
-
-```
-inside                              in  12500 Mbps   12000 Mbps
-                                   out  15000 Mbps   14500 Mbps
-```
-
-The template needs a `Filldown` or similar pattern on `INTERFACE` to associate `out` with the correct interface.
-
-### Data Type Note
-
-The rate values include the unit `Mbps` in the output. Capture only the numeric portion; the unit is always Mbps in this filtered view.
-
----
-
-## Command 10: `show conn count`
-
-**Existing upstream template:** NO (new template)
-**Output type:** Single record (one row)
-
-### Table Stakes Fields
-
-| Field | Data Type | Example Value | Why Required |
-|-------|-----------|---------------|-------------|
-| `CURRENT` | String | `12345` | Current connection count |
-| `MOST_USED` | String | `234567` | Peak connection count |
-
-### Nice-to-Have Fields
-
-None. Two-field output.
-
-### Template Complexity Note
-
-Trivially simple. One line, two numbers. Second-easiest template after `show cpu`.
-
----
-
-## Command 11: `show resource usage`
-
-**Existing upstream template:** YES (likely reusable as-is)
-**Output type:** Multiple records (one per resource)
-
-### Table Stakes Fields
-
-| Field | Data Type | Example Value | Why Required |
-|-------|-----------|---------------|-------------|
-| `RESOURCE` | String | `Conns` | Resource name |
-| `CURRENT` | String | `12345` | Current usage |
-| `PEAK` | String | `23456` | Peak usage |
-| `LIMIT` | String | `unlimited` | Configured limit |
-| `DENIED` | String | `0` | Denied count |
-| `CONTEXT` | String | `System` | Context name |
-
-### Nice-to-Have Fields
-
-None. The upstream template already captures exactly these fields.
-
-### Reuse Assessment
-
-The upstream `cisco_asa_show_resource_usage.textfsm` template (examined above) captures `RESOURCE`, `CURRENT`, `PEAK`, `LIMIT`, `DENIED`, `CONTEXT` with a `Required` flag on `RESOURCE`. This matches the mock output format perfectly. **Recommendation:** Keep the upstream template as-is. Test with mock output to confirm.
-
----
-
-## Command 12: `show traffic | i drop`
-
-**Existing upstream template:** NO (new template, pipe-filtered)
-**Output type:** Single record (one row)
-
-### Table Stakes Fields
-
-| Field | Data Type | Example Value | Why Required |
-|-------|-----------|---------------|-------------|
-| `DROP_RATE` | String | `100` | Packet drop rate in pkts/sec |
-| `TOTAL_DROPPED` | String | `123456` | Total packets dropped |
-
-### Nice-to-Have Fields
-
-None. The filtered output is two lines.
-
-### Data Type Note
-
-`DROP_RATE` unit is `pkts/sec` and `TOTAL_DROPPED` is a raw count. Capture only numeric values.
-
----
-
-## Anti-Features
-
-Features to explicitly NOT build in these templates.
-
-| Anti-Feature | Why Avoid | What to Do Instead |
-|--------------|-----------|-------------------|
-| Numeric type casting in TextFSM | TextFSM outputs strings; type casting is the consumer's job | Document expected types for consumer |
-| Unit strings in field values | Including "Mbps", "bytes", "%" in captured values complicates consumer parsing | Capture numeric portion only |
-| Hardcoded drop reason fields (asp drop) | Brittle, requires template updates for every new ASA version | Use row-based parsing |
-| Parsing `show interface` without specific interface argument | The global `show interface` output is massive and variable | get-asa-stats already queries per-interface |
-| Combined pipe-filter templates | Trying to make one `show traffic` template handle both `| i 1 minute|Data|side` and `| i drop` | Separate templates, separate index entries |
-
----
-
-## Feature Dependencies
-
-```
-show version        -- standalone, no dependencies
-show clock          -- standalone, no dependencies
-show cpu            -- standalone, no dependencies
-show cpu core       -- standalone (shares field naming convention with show cpu)
-show memory         -- standalone
-show conn count     -- standalone
-show resource usage -- standalone (upstream template likely reusable)
-show resource usage detail | i Resource|memory -- depends on show resource usage template format
-show asp drop       -- standalone (complete rewrite from upstream)
-show interface      -- standalone (extends upstream with hardware counters)
-show traffic | i 1 minute|Data|side -- standalone (new)
-show traffic | i drop               -- standalone (new)
-```
-
-No template depends on another template's output. However, the `show resource usage detail | i Resource|memory` template should share field naming with `show resource usage` since they parse the same tabular format.
-
----
-
-## Template Naming for Pipe-Filtered Commands
-
-The ntc-templates index uses command patterns to match templates. Pipe-filtered commands need special handling:
-
-| Command | Suggested Template Name | Index Entry Pattern |
-|---------|------------------------|-------------------|
-| `show resource usage detail \| i Resource\|memory` | `cisco_asa_show_resource_usage_detail.textfsm` | Needs investigation -- how does ntc-templates handle pipe filters? |
-| `show traffic \| i 1 minute\|Data\|side` | `cisco_asa_show_traffic_stats.textfsm` | Same question |
-| `show traffic \| i drop` | `cisco_asa_show_traffic_drop.textfsm` | Same question |
-
-This is a **research flag** for the implementation phase: the ntc-templates index (`index` file) pattern matching for piped commands needs investigation. Netmiko's `use_textfsm=True` performs template lookup based on the full command string including pipe characters.
-
----
-
-## MVP Recommendation
-
-Prioritize in this order (simplest first to validate workflow, then most valuable):
-
-1. **show cpu** -- simplest template (1 line, 3 fields), validates dev/test workflow
-2. **show conn count** -- trivially simple (1 line, 2 fields)
-3. **show clock** -- simple (1 line, 6 fields)
-4. **show memory** -- simple (3 lines, 5 fields)
-5. **show cpu core** -- multi-record variant of show cpu
-6. **show traffic | i drop** -- simple (2 lines, 2 fields)
-7. **show resource usage** -- verify upstream template works, add test fixture
-8. **show resource usage detail | i Resource|memory** -- verify works with upstream or create alias
-9. **show version** -- replace upstream (moderate complexity, many fields)
-10. **show traffic | i 1 minute|Data|side** -- tricky Filldown parsing
-11. **show interface** -- replace upstream (most complex, many fields, multiple output sections)
-12. **show asp drop** -- complete rewrite (requires design decision on row vs column approach)
-
-**Rationale:** Start with templates that can be completed in minutes to establish the template-test-validate cycle. End with the templates that require design decisions or complex state machines.
-
----
-
-## Sources
-
-- `mock_device_responses.yaml` from get-asa-stats project (PRIMARY -- actual ASA 9.8(4) output format)
-- Existing upstream ntc-templates: `cisco_asa_show_version.textfsm`, `cisco_asa_show_interface.textfsm`, `cisco_asa_show_asp_drop.textfsm`, `cisco_asa_show_resource_usage.textfsm`
-- Existing upstream test fixtures for field naming conventions
-- `get_asa_stats.py` for exact command strings used
+1. **Phase 1 — Simple flat commands (8 templates):** Establish the cluster header pattern with easiest commands first
+2. **Phase 2 — Tabular cluster commands (7 templates):** Multi-row per-node output
+3. **Phase 3 — Complex/hierarchical (4 templates):** Matrix formats, deep nesting, pipe-filtered
