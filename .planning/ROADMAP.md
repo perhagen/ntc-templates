@@ -146,5 +146,5 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7
 | 3. Pipe-Filtered Command Variants | 2/2 | Complete | 2026-03-18 |
 | 4. FTD Foundation Templates | 0/2 | Not Started | |
 | 5. FTD Tabular Cluster Templates | 0/2 | Not Started | |
-| 6. FTD Multi-Section Templates | 0/2 | Not Started | |
+| 6. FTD Multi-Section Templates | 1/2 | In Progress|  |
 | 7. FTD Complex Templates | 0/0 | Not Started | |
