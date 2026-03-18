@@ -1,0 +1,14 @@
+Value Filldown NODE (\S+?)
+Value Filldown SECTION (.+?)
+Value Required NAME (.+?)
+Value SHORT_NAME (\S+)
+Value COUNT (\d+)
+
+Start
+  ^\s*${NODE}(?:\(LOCAL\))?:\*{5,}
+  ^\s*(\S.+)\s+drop:\s*$$ -> Continue
+  ^\s*${SECTION}\s+drop:\s*$$
+  ^\s+${NAME}\s+\(${SHORT_NAME}\)\s+${COUNT}\s*$$ -> Record
+  ^\s*Last\s+clearing:
+  ^\s*$$
+  ^. -> Error

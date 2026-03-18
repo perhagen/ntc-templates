@@ -1,0 +1,15 @@
+Value Filldown NODE (\S+?)
+Value Required RESOURCE (.+?)
+Value CURRENT (\d+)
+Value PEAK (\S+)
+Value LIMIT (\S+)
+Value DENIED (\d+)
+Value CONTEXT (\S+)
+
+Start
+  ^Usage\s+Summary\s+In\s+${NODE}:\*+
+  ^\s*${NODE}(?:\(LOCAL\))?:\*{5,}
+  ^Resource\s+Current\s+Peak\s+Limit\s+Denied\s+Context
+  ^${RESOURCE}\s+${CURRENT}\s+${PEAK}\s+${LIMIT}\s+${DENIED}\s+${CONTEXT}\s*$$ -> Record
+  ^\s*$$
+  ^. -> Error
