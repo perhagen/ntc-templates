@@ -1,0 +1,20 @@
+Value Filldown NODE (\S+?)
+Value Required ID (\d+)
+Value PID (\d+)
+Value CPU_TOTAL (\d+)
+Value CPU_USR (\d+)
+Value CPU_SYS (\d+)
+Value CONNS (\d+)
+Value SEGS_PKTS (\d+)
+Value STATUS (\S+)
+
+Start
+  ^\s*${NODE}(?:\(LOCAL\))?:\*{5,}
+  ^\s*SNORT\s+Inspect\s+Instance
+  ^\s*Id\s+Pid
+  ^\s+tot\s+\(usr
+  ^--\s+--
+  ^\s*${ID}\s+${PID}\s+${CPU_TOTAL}%\s+\(\s*${CPU_USR}%\|\s*${CPU_SYS}%\)\s+${CONNS}\s+${SEGS_PKTS}\s+${STATUS}\s*$$ -> Record
+  ^\s*Summary
+  ^\s*$$
+  ^. -> Error
