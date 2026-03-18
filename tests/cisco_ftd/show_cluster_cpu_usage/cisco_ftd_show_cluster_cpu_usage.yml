@@ -1,0 +1,18 @@
+---
+parsed_sample:
+  - node: "Cluster"
+    cpu_5sec: "22"
+    cpu_1min: "3"
+    cpu_5min: "1"
+  - node: "fp3140-1"
+    cpu_5sec: "19"
+    cpu_1min: "2"
+    cpu_5min: "1"
+  - node: "fp3140-2"
+    cpu_5sec: "19"
+    cpu_1min: "2"
+    cpu_5min: "1"
+  - node: "fp3140-3"
+    cpu_5sec: "27"
+    cpu_1min: "4"
+    cpu_5min: "1"

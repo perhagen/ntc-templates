@@ -1,0 +1,14 @@
+Usage Summary In Cluster:*********************************************
+CPU Utilization for 5 seconds = 22%; 1 minute: 3% 5 minutes: 1%
+
+
+fp3140-1(LOCAL):******************************************************
+CPU Utilization for 5 seconds = 19%; 1 minute: 2% 5 minutes: 1%
+
+
+fp3140-2:*************************************************************
+CPU Utilization for 5 seconds = 19%; 1 minute: 2% 5 minutes: 1%
+
+
+fp3140-3:*************************************************************
+CPU Utilization for 5 seconds = 27%; 1 minute: 4% 5 minutes: 1%
