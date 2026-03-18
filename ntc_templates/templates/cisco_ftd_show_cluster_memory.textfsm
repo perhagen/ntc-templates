@@ -1,0 +1,16 @@
+Value Filldown NODE (\S+?)
+Value Required FREE_MEMORY (\d+)
+Value FREE_PERCENT (\d+)
+Value USED_MEMORY (\d+)
+Value USED_PERCENT (\d+)
+Value TOTAL_MEMORY (\d+)
+
+Start
+  ^Usage\s+Summary\s+In\s+${NODE}:\*+
+  ^\s*${NODE}(?:\(LOCAL\))?:\*{5,}
+  ^Free\s+memory:\s+${FREE_MEMORY}\s+bytes\s+\(${FREE_PERCENT}%\)
+  ^Used\s+memory:\s+${USED_MEMORY}\s+bytes\s+\(${USED_PERCENT}%\)
+  ^Total\s+memory:\s+${TOTAL_MEMORY}\s+bytes -> Record
+  ^-+\s+-+
+  ^\s*$$
+  ^. -> Error

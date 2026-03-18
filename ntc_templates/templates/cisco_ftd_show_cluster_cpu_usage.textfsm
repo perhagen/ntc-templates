@@ -1,0 +1,11 @@
+Value Filldown NODE (\S+?)
+Value Required CPU_5SEC (\d+)
+Value CPU_1MIN (\d+)
+Value CPU_5MIN (\d+)
+
+Start
+  ^Usage\s+Summary\s+In\s+${NODE}:\*+
+  ^\s*${NODE}(?:\(LOCAL\))?:\*{5,}
+  ^CPU\s+[Uu]tilization\s+for\s+5\s+seconds\s+=\s+${CPU_5SEC}%;\s+1\s+minute:\s+${CPU_1MIN}%\s+5\s+minutes:\s+${CPU_5MIN}% -> Record
+  ^\s*$$
+  ^. -> Error
