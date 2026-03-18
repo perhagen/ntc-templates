@@ -1,0 +1,8 @@
+Value DROP_RATE (\d+)
+Value TOTAL_DROPPED (\d+)
+
+Start
+  ^\s+Packet\s+drop\s+rate:\s+${DROP_RATE}\s+pkts/sec
+  ^\s+Total\s+packets\s+dropped:\s+${TOTAL_DROPPED}
+  ^\s*$$
+  ^. -> Error

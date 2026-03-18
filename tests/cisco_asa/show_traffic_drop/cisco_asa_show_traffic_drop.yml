@@ -1,0 +1,4 @@
+---
+parsed_sample:
+  - drop_rate: "100"
+    total_dropped: "123456"
