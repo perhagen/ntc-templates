@@ -1,0 +1,5 @@
+---
+parsed_sample:
+  - cpu_5sec: "15"
+    cpu_1min: "12"
+    cpu_5min: "10"

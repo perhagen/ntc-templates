@@ -235,16 +235,19 @@ cisco_asa_show_vpn-sessiondb.textfsm, .*, cisco_asa, sh[[ow]] vpn-[[sessiondb]]
 cisco_asa_show_access-list.textfsm, .*, cisco_asa, sh[[ow]] ac[[cess-list]]
 cisco_asa_show_bgp_summary.textfsm, .*, cisco_asa, sh[[ow]] bg[[p]] s[[ummary]]
 cisco_asa_show_license_all.textfsm, .*, cisco_asa, (?:fa[[ilover]]\s+e[[xec]]\s+)?sh[[ow]] lic[[ense]] a[[ll]]
+cisco_asa_show_conn_count.textfsm, .*, cisco_asa, sh[[ow]] co[[nn]] c[[ount]]
 cisco_asa_show_interface.textfsm, .*, cisco_asa, sh[[ow]] int[[erface]]
 cisco_asa_show_inventory.textfsm, .*, cisco_asa, sh[[ow]] inven[[tory]]
 cisco_asa_show_asp_drop.textfsm, .*, cisco_asa, sh[[ow]] asp d[[rop]]
 cisco_asa_show_failover.textfsm, .*, cisco_asa, sh[[ow]] fa[[ilover]]
 cisco_asa_show_logging.textfsm, .*, cisco_asa, sh[[ow]] log[[ging]]
 cisco_asa_show_version.textfsm, .*, cisco_asa, sh[[ow]] ver[[sion]]
+cisco_asa_show_clock.textfsm, .*, cisco_asa, sh[[ow]] cl[[ock]]
 cisco_asa_show_route.textfsm, .*, cisco_asa, sh[[ow]] ro[[ute]]
 cisco_asa_show_xlate.textfsm, .*, cisco_asa, sh[[ow]] x[[late]]
 cisco_asa_show_name.textfsm, .*, cisco_asa, sh[[ow]] nam[[e]]
 cisco_asa_show_arp.textfsm, .*, cisco_(asa|ftd), sh[[ow]] arp
+cisco_asa_show_cpu.textfsm, .*, cisco_asa, sh[[ow]] cpu
 cisco_asa_show_nat.textfsm, .*, cisco_asa, sh[[ow]] nat
 cisco_asa_ping.textfsm, .*, cisco_(asa|ftd), ping
 cisco_asa_dir.textfsm, .*, cisco_asa, dir
