@@ -2,16 +2,16 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: — ASA Templates
-status: in-progress
-stopped_at: Completed 07-01-PLAN.md
-last_updated: "2026-03-18T09:37:58Z"
-last_activity: 2026-03-18 — Phase 7 Plan 1 complete, show_route + load-monitor + health
+status: completed
+stopped_at: Completed 07-02-PLAN.md
+last_updated: "2026-03-18T09:45:46Z"
+last_activity: 2026-03-18 — Phase 7 Plan 2 complete, crypto accelerator statistics (20 cisco_ftd total)
 progress:
   total_phases: 7
-  completed_phases: 6
+  completed_phases: 7
   total_plans: 14
-  completed_plans: 13
-  percent: 93
+  completed_plans: 14
+  percent: 100
 ---
 
 # Project State
@@ -21,16 +21,16 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-18)
 
 **Core value:** Every ASA and FTD health/performance command used by get-asa-stats has a working TextFSM template with validated test coverage.
-**Current focus:** v2.0 FTD Cluster Templates — Phase 7 Plan 1 complete
+**Current focus:** v2.0 FTD Cluster Templates — COMPLETE
 
 ## Current Position
 
-Phase: 7 (FTD Complex Templates) - IN PROGRESS
-Plan: 1 of 2 complete
-Status: Phase 7 Plan 1 complete — show_route, load-monitor, health (19 cisco_ftd total)
-Last activity: 2026-03-18 — Phase 7 Plan 1 complete, show_route + load-monitor + health
+Phase: 7 (FTD Complex Templates) - COMPLETE
+Plan: 2 of 2 complete
+Status: All 20 cisco_ftd templates complete, v2.0 milestone delivered
+Last activity: 2026-03-18 — Phase 7 Plan 2 complete, crypto accelerator statistics (20 cisco_ftd total)
 
-Progress: [█████████░] 93%
+Progress: [██████████] 100%
 
 ## Performance Metrics
 
@@ -53,6 +53,7 @@ Progress: [█████████░] 93%
 | Phase 06 P01 | 3min | 2 tasks | 7 files |
 | Phase 06 P02 | 3min | 2 tasks | 7 files |
 | Phase 07 P01 | 4min | 2 tasks | 10 files |
+| Phase 07 P02 | 5min | 2 tasks | 4 files |
 
 ## Accumulated Context
 
@@ -91,6 +92,9 @@ Recent decisions affecting current work:
 - [Phase 07]: NAME captures first word only for multi-word entries (Unit overall -> Unit, Cluster overall -> Cluster)
 - [Phase 07]: INTERVAL captured via ^${INTERVAL}: regex on section header lines for Filldown
 - [Phase 07]: load-monitor and health are native cluster commands (no NODE field, no cluster-exec prefix)
+- [Phase 07]: Nested bracket headers need ^\s*\[ prefix for variable indentation after YAML block scalar stripping
+- [Phase 07]: HMAC -> Record Start transition cycle handles both next-accelerator and next-node transitions
+- [Phase 07]: 57 Values (14 Filldown + 1 Required + 42 per-accelerator) across 15 FSM states for crypto accel stats
 
 ### Pending Todos
 
@@ -102,6 +106,6 @@ None.
 
 ## Session Continuity
 
-Last session: 2026-03-18T09:37:58Z
-Stopped at: Completed 07-01-PLAN.md
+Last session: 2026-03-18T09:45:46Z
+Stopped at: Completed 07-02-PLAN.md
 Resume file: None
