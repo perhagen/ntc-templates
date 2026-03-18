@@ -1,0 +1,3 @@
+Resource           Current         Peak      Limit        Denied Context
+ memory(bytes)     2147483648    2684354560  4294967296         0 System
+ memory(bytes)         8388608     16777216          0         0 admin

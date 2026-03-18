@@ -1,0 +1,14 @@
+---
+parsed_sample:
+  - context: "System"
+    current: "2147483648"
+    denied: "0"
+    limit: "4294967296"
+    peak: "2684354560"
+    resource: "memory(bytes)"
+  - context: "admin"
+    current: "8388608"
+    denied: "0"
+    limit: "0"
+    peak: "16777216"
+    resource: "memory(bytes)"
