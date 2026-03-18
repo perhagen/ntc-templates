@@ -132,7 +132,11 @@ Plans:
   3. `show cluster info health` captures member mapping, interface health, service health, and cluster overall status
   4. `show crypto accelerator statistics` returns per-accelerator records with capability/global/per-accelerator statistics
   5. All four templates pass `pytest tests/`
-**Plans**: TBD
+**Plans**: 2 plans
+
+Plans:
+- [ ] 07-01-PLAN.md — Create show_route, show_cluster_info_load-monitor, and show_cluster_info_health templates with fixtures
+- [ ] 07-02-PLAN.md — Create show_crypto_accelerator_statistics template with fixtures and full suite validation
 
 ## Progress
 
@@ -147,4 +151,4 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7
 | 4. FTD Foundation Templates | 0/2 | Not Started | |
 | 5. FTD Tabular Cluster Templates | 0/2 | Not Started | |
 | 6. FTD Multi-Section Templates | 2/2 | Complete   | 2026-03-18 |
-| 7. FTD Complex Templates | 0/0 | Not Started | |
+| 7. FTD Complex Templates | 0/2 | Not Started | |
