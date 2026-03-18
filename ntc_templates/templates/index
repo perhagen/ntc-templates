@@ -258,11 +258,13 @@ cisco_asa_ping.textfsm, .*, cisco_(asa|ftd), ping
 cisco_asa_dir.textfsm, .*, cisco_asa, dir
 
 cisco_ftd_show_cluster_info_packet-distribution.textfsm, .*, cisco_ftd, sh[[ow]] cl[[uster]] i[[nfo]] p[[acket-distribution]]
+cisco_ftd_show_cluster_info_load-monitor.textfsm, .*, cisco_ftd, sh[[ow]] cl[[uster]] i[[nfo]] l[[oad-monitor]]
 cisco_ftd_show_snort_tls-offload_tracker.textfsm, .*, cisco_ftd, (?:cl[[uster]]\s+e[[xec]]\s+)?sh[[ow]] sn[[ort]] tl[[s-offload]] t[[racker]]
 cisco_ftd_show_crypto_accelerator_usage.textfsm, .*, cisco_ftd, (?:cl[[uster]]\s+e[[xec]]\s+)?sh[[ow]] cry[[pto]] ac[[celerator]] u[[sage]]
 cisco_ftd_show_vpn-sessiondb_anyconnect.textfsm, .*, cisco_ftd, sh[[ow]] vpn-[[sessiondb]] a[[nyconnect]]
 cisco_ftd_show_cluster_resource_usage.textfsm, .*, cisco_ftd, sh[[ow]] cl[[uster]] r[[esource]] u[[sage]]
 cisco_ftd_show_asp_inspect-dp_snort.textfsm, .*, cisco_ftd, (?:cl[[uster]]\s+e[[xec]]\s+)?sh[[ow]] as[[p]] i[[nspect-dp]] s[[nort]]
+cisco_ftd_show_cluster_info_health.textfsm, .*, cisco_ftd, sh[[ow]] cl[[uster]] i[[nfo]] h[[ealth]]
 cisco_ftd_show_cluster_conn_count.textfsm, .*, cisco_ftd, sh[[ow]] cl[[uster]] co[[nn]] co[[unt]]
 cisco_ftd_show_cluster_cpu_usage.textfsm, .*, cisco_ftd, sh[[ow]] cl[[uster]] cp[[u]] u[[sage]]
 cisco_ftd_show_snort_statistics.textfsm, .*, cisco_ftd, (?:cl[[uster]]\s+e[[xec]]\s+)?sh[[ow]] sn[[ort]] st[[atistics]]
@@ -272,6 +274,7 @@ cisco_ftd_show_interface.textfsm, .*, cisco_ftd, (?:cl[[uster]]\s+e[[xec]]\s+)?s
 cisco_ftd_show_asp_drop.textfsm, .*, cisco_ftd, (?:cl[[uster]]\s+e[[xec]]\s+)?sh[[ow]] as[[p]] d[[rop]]
 cisco_ftd_show_cpu_core.textfsm, .*, cisco_ftd, (?:cl[[uster]]\s+e[[xec]]\s+)?sh[[ow]] cp[[u]] co[[re]]
 cisco_ftd_show_version.textfsm, .*, cisco_ftd, sh[[ow]] ver[[sion]]
+cisco_ftd_show_route.textfsm, .*, cisco_ftd, (?:cl[[uster]]\s+e[[xec]]\s+)?sh[[ow]] ro[[ute]]
 cisco_ftd_show_time.textfsm, .*, cisco_ftd, sh[[ow]] ti[[me]]
 
 cisco_fxos_show_system_firmware.textfsm, .*, cisco_fxos, sh[[ow]] sy[[stem]] fi[[rmware]]

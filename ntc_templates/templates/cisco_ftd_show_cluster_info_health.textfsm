@@ -1,0 +1,29 @@
+Value Required NAME (\S+)
+Value MONITOR (\(monitor\s+\w+\))
+Value STATUS_0 (\S+)
+Value STATUS_1 (\S+)
+Value STATUS_2 (\S+)
+
+Start
+  ^Member\s+ID\s+to\s+name\s+mapping: -> Mapping
+  ^\s*$$
+  ^. -> Error
+
+Mapping
+  ^\s*\d+\s+-\s+\S+
+  ^\s*$$ -> InterfaceHealth
+
+InterfaceHealth
+  ^\s+0\s+1\s+2\s*$$
+  ^${NAME}\s+overall\s+${STATUS_0}\s+${STATUS_1}\s+${STATUS_2} -> Record
+  ^${NAME}\s+${STATUS_0}\s+${STATUS_1}\s+${STATUS_2}\s*$$ -> Record
+  ^Service\s+health\s+status: -> ServiceHealth
+  ^\s*$$
+  ^. -> Error
+
+ServiceHealth
+  ^\s+0\s+1\s+2\s*$$
+  ^${NAME}\s+${MONITOR}\s+${STATUS_0}\s+${STATUS_1}\s+${STATUS_2}\s*$$ -> Record
+  ^${NAME}\s+overall\s+${STATUS_0} -> Record
+  ^\s*$$
+  ^. -> Error

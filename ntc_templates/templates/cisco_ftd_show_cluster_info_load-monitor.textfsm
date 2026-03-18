@@ -1,0 +1,24 @@
+Value Filldown INTERVAL (\S+.*)
+Value Required UNIT_ID (\d+)
+Value CONNECTIONS (\d+)
+Value BUFFER_DROPS (\d+)
+Value MEMORY_USAGE (\d+)
+Value CPU_USAGE (\d+)
+
+Start
+  ^ID\s+Unit\s+Name -> UnitMapping
+  ^\s*$$
+  ^. -> Error
+
+UnitMapping
+  ^\s*\d+\s+\S+
+  ^Information -> MetricData
+  ^\s*$$
+  ^. -> Error
+
+MetricData
+  ^${INTERVAL}:
+  ^Unit\s+Connections
+  ^\s+${UNIT_ID}\s+${CONNECTIONS}\s+${BUFFER_DROPS}\s+${MEMORY_USAGE}\s+${CPU_USAGE}\s*$$ -> Record
+  ^\s*$$
+  ^. -> Error

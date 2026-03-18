@@ -1,0 +1,19 @@
+Value Filldown NODE (\S+?)
+Value Required NETWORK (\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3})
+Value PROTOCOL ([A-Z]\S*)
+Value TYPE (\d*)
+Value MASK (\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3})
+Value DISTANCE (\d+)
+Value METRIC (\d+)
+Value NEXT_HOP (\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3})
+Value INTERFACE (\S+)
+
+Start
+  ^\s*${NODE}(?:\(LOCAL\))?:\*{5,}
+  ^${PROTOCOL}${TYPE}\s+${NETWORK}\s+${MASK}\s+\[${DISTANCE}/${METRIC}\]\s+via\s+${NEXT_HOP}(?:,\s+\S+,\s+${INTERFACE})? -> Record
+  ^${PROTOCOL}${TYPE}\s+${NETWORK}\s+${MASK}\s+is\s+directly\s+connected,\s+${INTERFACE} -> Record
+  ^Codes:
+  ^\s+\S
+  ^Gateway
+  ^\s*$$
+  ^. -> Error
