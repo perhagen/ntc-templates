@@ -71,5 +71,5 @@ Phases execute in numeric order: 1 -> 2 -> 3
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Simple New Templates | 2/2 | Complete | 2026-03-17 |
-| 2. Upstream Template Replacements | 0/2 | Not started | - |
+| 2. Upstream Template Replacements | 2/2 | Complete | 2026-03-18 |
 | 3. Pipe-Filtered Command Variants | 0/1 | Not started | - |

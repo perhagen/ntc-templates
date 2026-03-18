@@ -19,8 +19,8 @@ Requirements for initial release. Each maps to roadmap phases.
 
 - [x] **TMPL-06**: Replacement TextFSM template for `show version` capturing VERSION, UPTIME, HOSTNAME, HARDWARE, IMAGE (plus nice-to-have fields)
 - [x] **TMPL-07**: Replacement TextFSM template for `show resource usage` capturing RESOURCE, CURRENT, PEAK, LIMIT, DENIED, CONTEXT per row
-- [ ] **TMPL-08**: Replacement TextFSM template for `show asp drop` using row-based design with SECTION, REASON_DESCRIPTION, REASON_CODE, COUNT per drop reason
-- [ ] **TMPL-09**: Replacement TextFSM template for `show interface` capturing 20+ fields including traffic stats, rates, and hardware counters
+- [x] **TMPL-08**: Replacement TextFSM template for `show asp drop` using row-based design with SECTION, REASON_DESCRIPTION, REASON_CODE, COUNT per drop reason
+- [x] **TMPL-09**: Replacement TextFSM template for `show interface` capturing 20+ fields including traffic stats, rates, and hardware counters
 
 ### Pipe-Filtered Command Variants
 
@@ -68,8 +68,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 | TMPL-05 | Phase 1 | Complete |
 | TMPL-06 | Phase 2 | Complete |
 | TMPL-07 | Phase 2 | Complete |
-| TMPL-08 | Phase 2 | Pending |
-| TMPL-09 | Phase 2 | Pending |
+| TMPL-08 | Phase 2 | Complete |
+| TMPL-09 | Phase 2 | Complete |
 | TMPL-10 | Phase 3 | Pending |
 | TMPL-11 | Phase 3 | Pending |
 | TMPL-12 | Phase 3 | Pending |
