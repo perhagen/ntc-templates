@@ -12,8 +12,8 @@ Requirements for initial release. Each maps to roadmap phases.
 - [x] **TMPL-01**: TextFSM template for `show cpu` capturing CPU_5SEC, CPU_1MIN, CPU_5MIN
 - [x] **TMPL-02**: TextFSM template for `show conn count` capturing CURRENT, MOST_USED
 - [x] **TMPL-03**: TextFSM template for `show clock` capturing TIME, TIMEZONE, DAY_OF_WEEK, MONTH, DAY, YEAR
-- [ ] **TMPL-04**: TextFSM template for `show memory` capturing FREE_MEMORY, FREE_MEMORY_PERCENT, USED_MEMORY, USED_MEMORY_PERCENT, TOTAL_MEMORY
-- [ ] **TMPL-05**: TextFSM template for `show cpu core` capturing CORE, CPU_5SEC, CPU_1MIN, CPU_5MIN per core
+- [x] **TMPL-04**: TextFSM template for `show memory` capturing FREE_MEMORY, FREE_MEMORY_PERCENT, USED_MEMORY, USED_MEMORY_PERCENT, TOTAL_MEMORY
+- [x] **TMPL-05**: TextFSM template for `show cpu core` capturing CORE, CPU_5SEC, CPU_1MIN, CPU_5MIN per core
 
 ### Upstream Template Replacements
 
@@ -33,7 +33,7 @@ Requirements for initial release. Each maps to roadmap phases.
 - [x] **INFR-01**: All 12 templates registered in `ntc_templates/templates/index` with correct ordering (longest filename first) and abbreviation syntax
 - [x] **INFR-02**: Test fixture pair (.raw + .yml) for each template using mock output from get-asa-stats
 - [x] **INFR-03**: All YAML fixture values quoted as strings per ntc-templates convention
-- [ ] **INFR-04**: All templates pass `pytest tests/` including index order, fixture existence, and structured data validation tests
+- [x] **INFR-04**: All templates pass `pytest tests/` including index order, fixture existence, and structured data validation tests
 
 ## v2 Requirements
 
@@ -64,8 +64,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 | TMPL-01 | Phase 1 | Complete |
 | TMPL-02 | Phase 1 | Complete |
 | TMPL-03 | Phase 1 | Complete |
-| TMPL-04 | Phase 1 | Pending |
-| TMPL-05 | Phase 1 | Pending |
+| TMPL-04 | Phase 1 | Complete |
+| TMPL-05 | Phase 1 | Complete |
 | TMPL-06 | Phase 2 | Pending |
 | TMPL-07 | Phase 2 | Pending |
 | TMPL-08 | Phase 2 | Pending |
@@ -76,7 +76,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | INFR-01 | Phase 1 | Complete |
 | INFR-02 | Phase 1 | Complete |
 | INFR-03 | Phase 1 | Complete |
-| INFR-04 | Phase 1 | Pending |
+| INFR-04 | Phase 1 | Complete |
 
 **Coverage:**
 - v1 requirements: 16 total
