@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Phase 3 context gathered
-last_updated: "2026-03-18T06:13:38.327Z"
-last_activity: 2026-03-18 -- Completed 02-02-PLAN.md
+stopped_at: Completed 03-01-PLAN.md
+last_updated: "2026-03-18T06:31:06.083Z"
+last_activity: 2026-03-18 -- Completed 03-01-PLAN.md
 progress:
   total_phases: 3
   completed_phases: 2
-  total_plans: 4
-  completed_plans: 4
-  percent: 100
+  total_plans: 6
+  completed_plans: 5
+  percent: 83
 ---
 
 # Project State
@@ -21,16 +21,16 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-17)
 
 **Core value:** Every ASA health/performance command used by get-asa-stats has a working TextFSM template with validated test coverage.
-**Current focus:** Phase 2: Upstream Template Replacements
+**Current focus:** Phase 3: Pipe-Filtered Command Variants
 
 ## Current Position
 
-Phase: 2 of 3 (Upstream Template Replacements) -- COMPLETE
-Plan: 2 of 2 in current phase (Phase complete)
+Phase: 3 of 3 (Pipe-Filtered Command Variants)
+Plan: 1 of 2 in current phase
 Status: In Progress
-Last activity: 2026-03-18 -- Completed 02-02-PLAN.md
+Last activity: 2026-03-18 -- Completed 03-01-PLAN.md
 
-Progress: [██████████] 100%
+Progress: [████████░░] 83%
 
 ## Performance Metrics
 
@@ -53,6 +53,7 @@ Progress: [██████████] 100%
 | Phase 01 P02 | 3min | 2 tasks | 7 files |
 | Phase 02 P01 | 3min | 2 tasks | 10 files |
 | Phase 02 P02 | 6min | 2 tasks | 18 files |
+| Phase 03 P01 | 2min | 2 tasks | 7 files |
 
 ## Accumulated Context
 
@@ -71,6 +72,8 @@ Recent decisions affecting current work:
 - [Phase 02]: Replaced 117-column asp_drop with 4-Value row-based design using Filldown SECTION
 - [Phase 02]: Added alternate rule for truncated reason codes (np-socket-lock-failu)
 - [Phase 02]: Extended show_interface with 9 hardware counter fields (33->42 Values)
+- [Phase 03]: Omitted S=System line rule from detail_memory template since pipe-filtered output excludes it
+- [Phase 03]: Placed detail_memory index entry before generic resource_usage for first-match semantics
 
 ### Pending Todos
 
@@ -82,6 +85,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-18T06:13:38.323Z
-Stopped at: Phase 3 context gathered
-Resume file: .planning/phases/03-pipe-filtered-command-variants/03-CONTEXT.md
+Last session: 2026-03-18T06:31:06.081Z
+Stopped at: Completed 03-01-PLAN.md
+Resume file: None
