@@ -43,11 +43,11 @@ Plans:
   3. Running `parse_output` for `show asp drop` returns per-row records with SECTION, REASON_DESCRIPTION, REASON_CODE, COUNT (row-based design, not upstream's 117-column approach)
   4. Running `parse_output` for `show interface` returns records with 20+ fields including traffic stats, rates, and hardware counters for each interface
   5. All four replacement templates pass `pytest tests/` with new fixtures derived from mock_device_responses.yaml
-**Plans**: TBD
+**Plans**: 2 plans
 
 Plans:
-- [ ] 02-01: TBD
-- [ ] 02-02: TBD
+- [ ] 02-01-PLAN.md — Replace show_resource_usage (validate/add fixture) and show_version (extend with MEM_SIZE, ASA_EXTRA, FIREWALL_MODE)
+- [ ] 02-02-PLAN.md — Replace show_asp_drop (row-based redesign) and extend show_interface (add hardware counter fields)
 
 ### Phase 3: Pipe-Filtered Command Variants
 **Goal**: Users can parse three pipe-filtered ASA commands using synthetic command names, completing full get-asa-stats template coverage
@@ -70,6 +70,6 @@ Phases execute in numeric order: 1 -> 2 -> 3
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Simple New Templates | 0/2 | Not started | - |
+| 1. Simple New Templates | 2/2 | Complete | 2026-03-17 |
 | 2. Upstream Template Replacements | 0/2 | Not started | - |
 | 3. Pipe-Filtered Command Variants | 0/1 | Not started | - |
