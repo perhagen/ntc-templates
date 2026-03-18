@@ -1,0 +1,14 @@
+ID  Unit Name
+ 0  fp3140-1
+ 1  fp3140-2
+ 2  fp3140-3
+Information from all units with 20 second interval:
+Unit     Connections    Buffer drops     Memory usage     CPU usage
+Last interval:
+   0          22            0                22               0
+   1          25            0                22               0
+   2          17            0                22               0
+Average of last 30 intervals:
+   0          22            0                22               0
+   1          24            0                22               0
+   2          17            0                22               0

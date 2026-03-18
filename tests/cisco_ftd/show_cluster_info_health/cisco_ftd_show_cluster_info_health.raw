@@ -1,0 +1,15 @@
+Member ID to name mapping:
+  0 - fp3140-1(myself)   1 - fp3140-2   2 - fp3140-3
+
+                         0        1        2
+Port-channel48           up       up       up
+Management1/1            up       up       up
+Port-channel10           up       up       up
+Port-channel20           up       up       up
+
+Unit overall             healthy   healthy   healthy
+Service health status:
+                         0        1        2
+diskstatus  (monitor on) up       up       up
+snort       (monitor on) up       up       up
+Cluster overall          healthy
