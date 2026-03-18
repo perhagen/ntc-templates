@@ -93,14 +93,18 @@ Plans:
 **Depends on**: Phase 4
 **Requirements**: FTD-06, FTD-07, FTD-08, FTD-09, FTD-10, FTD-11
 **Success Criteria** (what must be TRUE):
-  1. `show cpu core` returns 84 records (28 cores × 3 nodes) with NODE, CORE, CPU_5SEC, CPU_1MIN, CPU_5MIN
+  1. `show cpu core` returns 84 records (28 cores x 3 nodes) with NODE, CORE, CPU_5SEC, CPU_1MIN, CPU_5MIN
   2. `show asp drop` returns per-drop-reason records with NODE, SECTION (Filldown), NAME, SHORT_NAME, COUNT
   3. `show cluster resource usage` returns per-resource records with NODE, RESOURCE, CURRENT, PEAK, LIMIT, DENIED, CONTEXT
   4. `show cluster info packet-distribution` returns per-unit records with UNIT, TOTAL_RCVD, FWD, LOCALLY_PROCESSED
   5. `show snort tls-offload tracker` returns per-node records with 14 counter fields
   6. `show cluster conn count` returns summary + per-node connection count records
   7. All six templates pass `pytest tests/`
-**Plans**: TBD
+**Plans**: 2 plans
+
+Plans:
+- [ ] 05-01-PLAN.md — Create show_cpu_core, show_asp_drop, show_cluster_resource_usage templates with index entries and fixtures
+- [ ] 05-02-PLAN.md — Create show_cluster_info_packet_distribution, show_snort_tls_offload_tracker, show_cluster_conn_count templates with full suite validation
 
 ### Phase 6: FTD Multi-Section Templates
 **Goal**: Users can parse four FTD commands with multiple distinct sections per node or pipe-filtered output
@@ -137,6 +141,6 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7
 | 2. Upstream Template Replacements | 2/2 | Complete | 2026-03-18 |
 | 3. Pipe-Filtered Command Variants | 2/2 | Complete | 2026-03-18 |
 | 4. FTD Foundation Templates | 0/2 | Not Started | |
-| 5. FTD Tabular Cluster Templates | 0/0 | Not Started | |
+| 5. FTD Tabular Cluster Templates | 0/2 | Not Started | |
 | 6. FTD Multi-Section Templates | 0/0 | Not Started | |
 | 7. FTD Complex Templates | 0/0 | Not Started | |
