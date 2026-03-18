@@ -82,7 +82,11 @@ Plans:
   4. Running `parse_output(platform="cisco_ftd", command="show cluster memory")` returns summary + per-node memory records
   5. Running `parse_output(platform="cisco_ftd", command="show crypto accelerator usage")` returns per-node crypto utilization records
   6. All five templates registered in index, test fixtures pass `pytest tests/`
-**Plans**: TBD
+**Plans**: 2 plans
+
+Plans:
+- [ ] 04-01-PLAN.md — Create show_time, show_version, show_crypto_accelerator_usage templates with all 5 index entries and test fixtures
+- [ ] 04-02-PLAN.md — Create show_cluster_cpu_usage and show_cluster_memory templates with test fixtures and full suite validation
 
 ### Phase 5: FTD Tabular Cluster Templates
 **Goal**: Users can parse six FTD commands that produce tabular multi-row output per cluster node
@@ -132,7 +136,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7
 | 1. Simple New Templates | 2/2 | Complete | 2026-03-17 |
 | 2. Upstream Template Replacements | 2/2 | Complete | 2026-03-18 |
 | 3. Pipe-Filtered Command Variants | 2/2 | Complete | 2026-03-18 |
-| 4. FTD Foundation Templates | 0/0 | Not Started | |
+| 4. FTD Foundation Templates | 0/2 | Not Started | |
 | 5. FTD Tabular Cluster Templates | 0/0 | Not Started | |
 | 6. FTD Multi-Section Templates | 0/0 | Not Started | |
 | 7. FTD Complex Templates | 0/0 | Not Started | |
