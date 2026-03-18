@@ -116,7 +116,11 @@ Plans:
   3. `show interface` handles both port-channel 10 and 20 with per-node records containing 20+ fields
   4. `show traffic drop` (synthetic name) captures drop rate lines from pipe-filtered output
   5. All four templates pass `pytest tests/`
-**Plans**: TBD
+**Plans**: 2 plans
+
+Plans:
+- [ ] 06-01-PLAN.md — Create show_snort_statistics and show_asp_inspect-dp_snort templates with index entries and fixtures
+- [ ] 06-02-PLAN.md — Create show_interface and show_traffic_drop templates with full suite validation
 
 ### Phase 7: FTD Complex Templates
 **Goal**: Users can parse four FTD commands with novel parsing challenges — routing tables, matrix formats, deeply nested hierarchical output
@@ -142,5 +146,5 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7
 | 3. Pipe-Filtered Command Variants | 2/2 | Complete | 2026-03-18 |
 | 4. FTD Foundation Templates | 0/2 | Not Started | |
 | 5. FTD Tabular Cluster Templates | 0/2 | Not Started | |
-| 6. FTD Multi-Section Templates | 0/0 | Not Started | |
+| 6. FTD Multi-Section Templates | 0/2 | Not Started | |
 | 7. FTD Complex Templates | 0/0 | Not Started | |
