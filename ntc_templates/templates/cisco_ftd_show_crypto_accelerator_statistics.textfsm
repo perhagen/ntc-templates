@@ -1,0 +1,187 @@
+Value Filldown NODE (\S+?)
+Value Filldown CAP_HW_CRYPTO (\S+)
+Value Filldown CAP_TLS_MODE (\S+)
+Value Filldown CAP_MODULAR (\S+)
+Value Filldown CAP_MAX_ACCEL (\d+)
+Value Filldown CAP_MAX_THROUGHPUT (\d+)
+Value Filldown CAP_MAX_CONNS (\d+)
+Value Filldown GLOBAL_ACTIVE_ACCEL (\d+)
+Value Filldown GLOBAL_NON_OP_ACCEL (\d+)
+Value Filldown GLOBAL_INPUT_PKTS (\d+)
+Value Filldown GLOBAL_INPUT_BYTES (\d+)
+Value Filldown GLOBAL_OUTPUT_PKTS (\d+)
+Value Filldown GLOBAL_OUTPUT_ERROR_PKTS (\d+)
+Value Filldown GLOBAL_OUTPUT_BYTES (\d+)
+Value Required ACCEL_ID (\d+)
+Value STATUS (\S+)
+Value SLOT (\d+)
+Value ACTIVE_TIME (\d+)
+Value TOTAL_TRANSFORMS (\d+)
+Value TOTAL_DROPPED (\d+)
+Value INPUT_PKTS (\d+)
+Value INPUT_BYTES (\d+)
+Value DECRYPTED_PKTS (\d+)
+Value DECRYPTED_BYTES (\d+)
+Value OUTPUT_PKTS (\d+)
+Value OUTPUT_BAD_PKTS (\d+)
+Value OUTPUT_BYTES (\d+)
+Value ENCRYPTED_PKTS (\d+)
+Value ENCRYPTED_BYTES (\d+)
+Value OFFLOAD_INPUT_PKTS (\d+)
+Value OFFLOAD_INPUT_BYTES (\d+)
+Value OFFLOAD_DEC_PKTS (\d+)
+Value OFFLOAD_DEC_BYTES (\d+)
+Value OFFLOAD_OUTPUT_PKTS (\d+)
+Value OFFLOAD_OUTPUT_BYTES (\d+)
+Value OFFLOAD_ENC_PKTS (\d+)
+Value OFFLOAD_ENC_BYTES (\d+)
+Value DH_KEYS_GEN (\d+)
+Value DH_SECRETS (\d+)
+Value RSA_KEYS_GEN (\d+)
+Value RSA_SIGS (\d+)
+Value RSA_VERIFS (\d+)
+Value RSA_ENC_PKTS (\d+)
+Value RSA_ENC_BYTES (\d+)
+Value RSA_DEC_PKTS (\d+)
+Value RSA_DEC_BYTES (\d+)
+Value ECDSA_KEYS_GEN (\d+)
+Value ECDSA_SIGS (\d+)
+Value ECDSA_VERIFS (\d+)
+Value EDDSA_KEYS_GEN (\d+)
+Value EDDSA_SIGS (\d+)
+Value EDDSA_VERIFS (\d+)
+Value SSL_OUTBOUND (\d+)
+Value SSL_INBOUND (\d+)
+Value RNG_REQUESTS (\d+)
+Value RNG_FAILURES (\d+)
+Value HMAC_REQUESTS (\d+)
+
+Start
+  ^\s*${NODE}(?:\(LOCAL\))?:\*{5,}
+  ^Crypto\s+Accelerator\s+Status
+  ^-+
+  ^\[Capability\] -> Capability
+  ^\[Accelerator\s+${ACCEL_ID}\] -> AccelTop
+  ^\s*$$
+  ^. -> Error
+
+Capability
+  ^\s+Supports\s+hardware\s+crypto:\s+${CAP_HW_CRYPTO}
+  ^\s+Supported\s+TLS\s+Offload\s+Mode:\s+${CAP_TLS_MODE}
+  ^\s+Supports\s+modular\s+hardware\s+crypto:\s+${CAP_MODULAR}
+  ^\s+Max\s+accelerators:\s+${CAP_MAX_ACCEL}
+  ^\s+Max\s+crypto\s+throughput:\s+${CAP_MAX_THROUGHPUT}
+  ^\s+Max\s+crypto\s+connections:\s+${CAP_MAX_CONNS}
+  ^\[Global\s+Statistics\] -> GlobalStats
+  ^\s*$$
+
+GlobalStats
+  ^\s+Number\s+of\s+active\s+accelerators:\s+${GLOBAL_ACTIVE_ACCEL}
+  ^\s+Number\s+of\s+non-operational\s+accelerators:\s+${GLOBAL_NON_OP_ACCEL}
+  ^\s+Input\s+packets:\s+${GLOBAL_INPUT_PKTS}
+  ^\s+Input\s+bytes:\s+${GLOBAL_INPUT_BYTES}
+  ^\s+Output\s+packets:\s+${GLOBAL_OUTPUT_PKTS}
+  ^\s+Output\s+error\s+packets:\s+${GLOBAL_OUTPUT_ERROR_PKTS}
+  ^\s+Output\s+bytes:\s+${GLOBAL_OUTPUT_BYTES}
+  ^\[Accelerator\s+${ACCEL_ID}\] -> AccelTop
+  ^\s*$$
+
+AccelTop
+  ^\s+Status:\s+${STATUS}
+  ^\s+Slot:\s+${SLOT}
+  ^\s+Active\s+time:\s+${ACTIVE_TIME}
+  ^\s+Total\s+crypto\s+transforms:\s+${TOTAL_TRANSFORMS}
+  ^\s+Total\s+dropped\s+packets:\s+${TOTAL_DROPPED}
+  ^\s+Software\s+crypto
+  ^\s+Encryption\s+hardware
+  ^\s+AE\s+microcode
+  ^\s+SE\s+SSL\s+microcode
+  ^\[Input\s+statistics\] -> AccelInput
+  ^\s*$$
+
+AccelInput
+  ^\s+Input\s+packets:\s+${INPUT_PKTS}
+  ^\s+Input\s+bytes:\s+${INPUT_BYTES}
+  ^\s+Input\s+hashed
+  ^\s+Decrypted\s+packets:\s+${DECRYPTED_PKTS}
+  ^\s+Decrypted\s+bytes:\s+${DECRYPTED_BYTES}
+  ^\[Output\s+statistics\] -> AccelOutput
+  ^\s*$$
+
+AccelOutput
+  ^\s+Output\s+packets:\s+${OUTPUT_PKTS}
+  ^\s+Output\s+bad\s+packets:\s+${OUTPUT_BAD_PKTS}
+  ^\s+Output\s+bytes:\s+${OUTPUT_BYTES}
+  ^\s+Output\s+hashed
+  ^\s+Encrypted\s+packets:\s+${ENCRYPTED_PKTS}
+  ^\s+Encrypted\s+bytes:\s+${ENCRYPTED_BYTES}
+  ^\[Offloaded\s+Input\s+statistics -> OffloadInput
+  ^\[Diffie-Hellman\s+statistics\] -> DH
+  ^\s*$$
+
+OffloadInput
+  ^\s+Input\s+packets:\s+${OFFLOAD_INPUT_PKTS}
+  ^\s+Input\s+bytes:\s+${OFFLOAD_INPUT_BYTES}
+  ^\s+Input\s+hashed
+  ^\s+Decrypted\s+packets:\s+${OFFLOAD_DEC_PKTS}
+  ^\s+Decrypted\s+bytes:\s+${OFFLOAD_DEC_BYTES}
+  ^\[Offloaded\s+Output\s+statistics -> OffloadOutput
+  ^\s*$$
+
+OffloadOutput
+  ^\s+Output\s+packets:\s+${OFFLOAD_OUTPUT_PKTS}
+  ^\s+Output\s+bytes:\s+${OFFLOAD_OUTPUT_BYTES}
+  ^\s+Output\s+hashed
+  ^\s+Encrypted\s+packets:\s+${OFFLOAD_ENC_PKTS}
+  ^\s+Encrypted\s+bytes:\s+${OFFLOAD_ENC_BYTES}
+  ^\s+Total\s+dropped\s+packets:
+  ^\[Diffie-Hellman\s+statistics\] -> DH
+  ^\s*$$
+
+DH
+  ^\s+Keys\s+generated:\s+${DH_KEYS_GEN}
+  ^\s+Secret\s+keys\s+derived:\s+${DH_SECRETS}
+  ^\[RSA\s+statistics\] -> RSA
+  ^\s*$$
+
+RSA
+  ^\s+Keys\s+generated:\s+${RSA_KEYS_GEN}
+  ^\s+Signatures:\s+${RSA_SIGS}
+  ^\s+Verifications:\s+${RSA_VERIFS}
+  ^\s+Encrypted\s+packets:\s+${RSA_ENC_PKTS}
+  ^\s+Encrypted\s+bytes:\s+${RSA_ENC_BYTES}
+  ^\s+Decrypted\s+packets:\s+${RSA_DEC_PKTS}
+  ^\s+Decrypted\s+bytes:\s+${RSA_DEC_BYTES}
+  ^\[ECDSA\s+statistics\] -> ECDSA
+  ^\s*$$
+
+ECDSA
+  ^\s+Keys\s+generated:\s+${ECDSA_KEYS_GEN}
+  ^\s+Signatures:\s+${ECDSA_SIGS}
+  ^\s+Verifications:\s+${ECDSA_VERIFS}
+  ^\[EDDSA\s+statistics\] -> EDDSA
+  ^\s*$$
+
+EDDSA
+  ^\s+Keys\s+generated:\s+${EDDSA_KEYS_GEN}
+  ^\s+Signatures:\s+${EDDSA_SIGS}
+  ^\s+Verifications:\s+${EDDSA_VERIFS}
+  ^\[SSL\s+statistics\] -> SSL
+  ^\s*$$
+
+SSL
+  ^\s+Outbound\s+records:\s+${SSL_OUTBOUND}
+  ^\s+Inbound\s+records:\s+${SSL_INBOUND}
+  ^\[RNG\s+statistics\] -> RNG
+  ^\s*$$
+
+RNG
+  ^\s+Random\s+number\s+requests:\s+${RNG_REQUESTS}
+  ^\s+Random\s+number\s+request\s+failures:\s+${RNG_FAILURES}
+  ^\[HMAC\s+statistics\] -> HMAC
+  ^\s*$$
+
+HMAC
+  ^\s+HMAC\s+requests:\s+${HMAC_REQUESTS} -> Record Start
+  ^\s*$$
+  ^. -> Error

@@ -258,6 +258,7 @@ cisco_asa_ping.textfsm, .*, cisco_(asa|ftd), ping
 cisco_asa_dir.textfsm, .*, cisco_asa, dir
 
 cisco_ftd_show_cluster_info_packet-distribution.textfsm, .*, cisco_ftd, sh[[ow]] cl[[uster]] i[[nfo]] p[[acket-distribution]]
+cisco_ftd_show_crypto_accelerator_statistics.textfsm, .*, cisco_ftd, (?:cl[[uster]]\s+e[[xec]]\s+)?sh[[ow]] cry[[pto]] ac[[celerator]] s[[tatistics]]
 cisco_ftd_show_cluster_info_load-monitor.textfsm, .*, cisco_ftd, sh[[ow]] cl[[uster]] i[[nfo]] l[[oad-monitor]]
 cisco_ftd_show_snort_tls-offload_tracker.textfsm, .*, cisco_ftd, (?:cl[[uster]]\s+e[[xec]]\s+)?sh[[ow]] sn[[ort]] tl[[s-offload]] t[[racker]]
 cisco_ftd_show_crypto_accelerator_usage.textfsm, .*, cisco_ftd, (?:cl[[uster]]\s+e[[xec]]\s+)?sh[[ow]] cry[[pto]] ac[[celerator]] u[[sage]]
