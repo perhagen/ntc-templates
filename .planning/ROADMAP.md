@@ -58,10 +58,11 @@ Plans:
   2. Running `parse_output(platform="cisco_asa", command="show traffic summary")` returns per-interface/direction records with correct Filldown behavior for INTERFACE field
   3. Running `parse_output(platform="cisco_asa", command="show traffic drop")` returns DROP_RATE and TOTAL_DROPPED fields
   4. All three synthetic command names resolve correctly through the index lookup (no pipe characters in template names, directory names, or index entries)
-**Plans**: TBD
+**Plans**: 2 plans
 
 Plans:
-- [ ] 03-01: TBD
+- [ ] 03-01-PLAN.md — Create show_traffic_drop and show_resource_usage_detail_memory templates with synthetic naming validation
+- [ ] 03-02-PLAN.md — Create show_traffic_summary template with Filldown pattern and full suite validation
 
 ## Progress
 
@@ -72,4 +73,4 @@ Phases execute in numeric order: 1 -> 2 -> 3
 |-------|----------------|--------|-----------|
 | 1. Simple New Templates | 2/2 | Complete | 2026-03-17 |
 | 2. Upstream Template Replacements | 2/2 | Complete | 2026-03-18 |
-| 3. Pipe-Filtered Command Variants | 0/1 | Not started | - |
+| 3. Pipe-Filtered Command Variants | 0/2 | Not started | - |
