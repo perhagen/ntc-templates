@@ -1,0 +1,10 @@
+Frame drop:
+  Flow is denied by configured rule (acl-drop)                            1234
+  Slowpath security checks failed (security-failed)                        567
+  Flow drop: Dest route lookup failed (route-lookup-failed)                 89
+  Flow is denied by access control (acl-drop)                               12
+  Last clearing: 08:23:45 UTC Jan 15 2026 by enable_15
+
+Flow drop:
+  Invalid TCP or UDP checksum (bad-tcp-cksum)                                45
+  Invalid IP checksum (bad-ip-cksum)                                         23
