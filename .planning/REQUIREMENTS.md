@@ -9,9 +9,9 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Simple New Templates
 
-- [ ] **TMPL-01**: TextFSM template for `show cpu` capturing CPU_5SEC, CPU_1MIN, CPU_5MIN
-- [ ] **TMPL-02**: TextFSM template for `show conn count` capturing CURRENT, MOST_USED
-- [ ] **TMPL-03**: TextFSM template for `show clock` capturing TIME, TIMEZONE, DAY_OF_WEEK, MONTH, DAY, YEAR
+- [x] **TMPL-01**: TextFSM template for `show cpu` capturing CPU_5SEC, CPU_1MIN, CPU_5MIN
+- [x] **TMPL-02**: TextFSM template for `show conn count` capturing CURRENT, MOST_USED
+- [x] **TMPL-03**: TextFSM template for `show clock` capturing TIME, TIMEZONE, DAY_OF_WEEK, MONTH, DAY, YEAR
 - [ ] **TMPL-04**: TextFSM template for `show memory` capturing FREE_MEMORY, FREE_MEMORY_PERCENT, USED_MEMORY, USED_MEMORY_PERCENT, TOTAL_MEMORY
 - [ ] **TMPL-05**: TextFSM template for `show cpu core` capturing CORE, CPU_5SEC, CPU_1MIN, CPU_5MIN per core
 
@@ -30,9 +30,9 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Index and Test Infrastructure
 
-- [ ] **INFR-01**: All 12 templates registered in `ntc_templates/templates/index` with correct ordering (longest filename first) and abbreviation syntax
-- [ ] **INFR-02**: Test fixture pair (.raw + .yml) for each template using mock output from get-asa-stats
-- [ ] **INFR-03**: All YAML fixture values quoted as strings per ntc-templates convention
+- [x] **INFR-01**: All 12 templates registered in `ntc_templates/templates/index` with correct ordering (longest filename first) and abbreviation syntax
+- [x] **INFR-02**: Test fixture pair (.raw + .yml) for each template using mock output from get-asa-stats
+- [x] **INFR-03**: All YAML fixture values quoted as strings per ntc-templates convention
 - [ ] **INFR-04**: All templates pass `pytest tests/` including index order, fixture existence, and structured data validation tests
 
 ## v2 Requirements
@@ -61,9 +61,9 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| TMPL-01 | Phase 1 | Pending |
-| TMPL-02 | Phase 1 | Pending |
-| TMPL-03 | Phase 1 | Pending |
+| TMPL-01 | Phase 1 | Complete |
+| TMPL-02 | Phase 1 | Complete |
+| TMPL-03 | Phase 1 | Complete |
 | TMPL-04 | Phase 1 | Pending |
 | TMPL-05 | Phase 1 | Pending |
 | TMPL-06 | Phase 2 | Pending |
@@ -73,9 +73,9 @@ Which phases cover which requirements. Updated during roadmap creation.
 | TMPL-10 | Phase 3 | Pending |
 | TMPL-11 | Phase 3 | Pending |
 | TMPL-12 | Phase 3 | Pending |
-| INFR-01 | Phase 1 | Pending |
-| INFR-02 | Phase 1 | Pending |
-| INFR-03 | Phase 1 | Pending |
+| INFR-01 | Phase 1 | Complete |
+| INFR-02 | Phase 1 | Complete |
+| INFR-03 | Phase 1 | Complete |
 | INFR-04 | Phase 1 | Pending |
 
 **Coverage:**
