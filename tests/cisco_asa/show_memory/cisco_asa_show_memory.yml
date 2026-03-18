@@ -1,0 +1,7 @@
+---
+parsed_sample:
+  - free_memory: "4294967296"
+    free_memory_percent: "66"
+    used_memory: "2147483648"
+    used_memory_percent: "34"
+    total_memory: "6442450944"
