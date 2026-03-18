@@ -30,6 +30,15 @@ Value TUNNEL_SOURCE_IP (\d+\.\d+\.\d+\.\d+)
 Value TUNNEL_DESTINATION_IP (\d+\.\d+\.\d+\.\d+)
 Value TUNNEL_MODE (\w+|\w+\s\w+)
 Value TUNNEL_IPSEC_PROFILE (.*)
+Value INPUT_PACKETS (\d+)
+Value INPUT_BYTES (\d+)
+Value OUTPUT_PACKETS (\d+)
+Value OUTPUT_BYTES (\d+)
+Value NO_BUFFER (\d+)
+Value INPUT_ERRORS (\d+)
+Value CRC (\d+)
+Value OUTPUT_ERRORS (\d+)
+Value COLLISIONS (\d+)
 
 Start
   ^\s+Tunnel\s+Interface\s+Information:
@@ -62,19 +71,19 @@ Start
   ^\s+Destination\s+IP\s+address:\s+${TUNNEL_DESTINATION_IP}
   ^\s+Mode:\s+${TUNNEL_MODE}\s+IPsec\s+profile:\s+${TUNNEL_IPSEC_PROFILE}
   ^.*Input\s+flow\s+control\s+is\s+unsupported,\s+output\s+flow\s+control\s+is\s+off
-  ^.*\d+\s+packets\s+input,\s+\d+\s+bytes,\s+\d+\s+no\s+buffer
+  ^\s+${INPUT_PACKETS}\s+packets\s+input,\s+${INPUT_BYTES}\s+bytes,\s+${NO_BUFFER}\s+no\s+buffer
   ^.*Received\s+\d+\s+broadcasts,\s+\d+\s+runts,\s+\d+\s+giants
-  ^.*\d+\s+input\s+errors,\s+\d+\s+CRC,\s+\d+\s+frame,\s+\d+\s+overrun,\s+\d+\s+ignored,\s+\d+\s+abort
+  ^\s+${INPUT_ERRORS}\s+input\s+errors,\s+${CRC}\s+CRC,\s+\d+\s+frame,\s+\d+\s+overrun,\s+\d+\s+ignored,\s+\d+\s+abort
   ^.*\d+\s+pause\s+input,\s+\d+\s+resume\s+input
   ^.*\d+\s+(L2|output)\s+decode\s+drops
-  ^.*\d+\s+packets\s+output,\s+\d+\s+bytes,\s+\d+\s+underruns
+  ^\s+${OUTPUT_PACKETS}\s+packets\s+output,\s+${OUTPUT_BYTES}\s+bytes,\s+\d+\s+underruns
   ^.*\d+\s+pause\s+output,\s+\d+\s+resume\s+output
-  ^.*\d+\s+output\s+errors,\s+\d+\s+collisions,\s+\d+\s+interface\s+resets
+  ^\s+${OUTPUT_ERRORS}\s+output\s+errors,\s+${COLLISIONS}\s+collisions,\s+\d+\s+interface\s+resets
   ^.*\d+\s+late\s+collisions,\s+\d+\s+deferred
-  ^.*\d+\s+input\s+reset\s+drops,\s+\d+\s+output\s+reset\s+drops
+  ^\s+\d+\s+input\s+reset\s+drops,\s+\d+\s+output\s+reset\s+drops(,\s+\d+\s+tx\s+hangs)?
   ^.*input\s+queue\s+\(blocks\s+free\s+curr\/low\):\s+hardware\s+\(\d+\/\d+\)
   ^.*output\s+queue\s+\(blocks\s+free\s+curr\/low\):\s+hardware\s+\(\d+\/\d+\)
-  ^.*Traffic\s+Statistics\s+for\s+".+?":
+  ^.*Traffic\s+Statistics\s+for\s+".*?":
   ^.*\d+\s+packets\s+input,\s+\d+\s+bytes
   ^.*\d+\s+packets\s+output,\s+\d+\s+bytes
   ^.*\d+\s+packets\s+dropped

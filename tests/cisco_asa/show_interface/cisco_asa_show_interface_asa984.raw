@@ -1,0 +1,56 @@
+Interface Ethernet2/1 "", is up, line protocol is up
+  Hardware is i82599 rev03, BW 10000 Mbps, DLY 10 usec
+        Auto-Duplex(Full-duplex), Auto-Speed(10000 Mbps)
+        Input flow control is unsupported, output flow control is off
+        MAC address 70b3.17ff.6541, MTU 1500
+        IP address unassigned
+        8388608 packets input, 5368709120 bytes, 0 no buffer
+        Received 123456 broadcasts, 0 runts, 0 giants
+        0 input errors, 0 CRC, 0 frame, 0 overrun, 0 ignored, 0 abort
+        0 pause input, 0 resume input
+        0 L2 decode drops
+        12345678 packets output, 8589934592 bytes, 0 underruns
+        0 pause output, 0 resume output
+        0 output errors, 0 collisions, 0 interface resets
+        0 late collisions, 0 deferred
+        0 input reset drops, 0 output reset drops, 0 tx hangs
+        input queue (blocks free curr/low): hardware (255/230)
+        output queue (blocks free curr/low): hardware (255/237)
+  Traffic Statistics for "":
+        8388608 packets input, 4294967296 bytes
+        12345678 packets output, 7516192768 bytes
+        123456 packets dropped
+      1 minute input rate 25000000 pkts/sec,  12500000000 bytes/sec
+      1 minute output rate 30000000 pkts/sec, 15000000000 bytes/sec
+      1 minute drop rate, 100 pkts/sec
+      5 minute input rate 24000000 pkts/sec,  12000000000 bytes/sec
+      5 minute output rate 29000000 pkts/sec, 14500000000 bytes/sec
+      5 minute drop rate, 95 pkts/sec
+Interface Ethernet2/2 "", is up, line protocol is up
+  Hardware is i82599 rev03, BW 10000 Mbps, DLY 10 usec
+        Auto-Duplex(Full-duplex), Auto-Speed(10000 Mbps)
+        Input flow control is unsupported, output flow control is off
+        MAC address 70b3.17ff.6542, MTU 1500
+        IP address unassigned
+        7340032 packets input, 4831838208 bytes, 0 no buffer
+        Received 98765 broadcasts, 0 runts, 0 giants
+        0 input errors, 0 CRC, 0 frame, 0 overrun, 0 ignored, 0 abort
+        0 pause input, 0 resume input
+        0 L2 decode drops
+        10485760 packets output, 7516192768 bytes, 0 underruns
+        0 pause output, 0 resume output
+        0 output errors, 0 collisions, 0 interface resets
+        0 late collisions, 0 deferred
+        0 input reset drops, 0 output reset drops, 0 tx hangs
+        input queue (blocks free curr/low): hardware (255/228)
+        output queue (blocks free curr/low): hardware (255/235)
+  Traffic Statistics for "":
+        7340032 packets input, 3758096384 bytes
+        10485760 packets output, 6442450944 bytes
+        87654 packets dropped
+      1 minute input rate 22000000 pkts/sec,  11000000000 bytes/sec
+      1 minute output rate 27000000 pkts/sec, 13500000000 bytes/sec
+      1 minute drop rate, 90 pkts/sec
+      5 minute input rate 21000000 pkts/sec,  10500000000 bytes/sec
+      5 minute output rate 26000000 pkts/sec, 13000000000 bytes/sec
+      5 minute drop rate, 85 pkts/sec
