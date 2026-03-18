@@ -61,8 +61,8 @@ Platform: cisco_ftd. Source: ftd_device_responses.yaml.
 
 - [x] **FTD-12**: TextFSM template for `show snort statistics` with NODE + packet/flow/misc counter fields (3 sections per node)
 - [x] **FTD-13**: TextFSM template for `show asp inspect-dp snort` with NODE, ID, PID, CPU fields, CONNS, SEGS_PKTS, STATUS
-- [ ] **FTD-14**: TextFSM template for `show interface` with NODE + 20+ fields (port-channel 10 and 20 share this template)
-- [ ] **FTD-15**: TextFSM template for `show traffic drop` (synthetic name for `show traffic | include drop`)
+- [x] **FTD-14**: TextFSM template for `show interface` with NODE + 20+ fields (port-channel 10 and 20 share this template)
+- [x] **FTD-15**: TextFSM template for `show traffic drop` (synthetic name for `show traffic | include drop`)
 
 ### Complex Templates (Phase 7)
 

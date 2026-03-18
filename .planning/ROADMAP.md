@@ -20,7 +20,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 ### v2.0 — FTD Cluster Templates
 - [ ] **Phase 4: FTD Foundation Templates** - Five simple FTD templates establishing cluster-aware parsing patterns
 - [ ] **Phase 5: FTD Tabular Cluster Templates** - Six tabular multi-row FTD templates with per-node output
-- [ ] **Phase 6: FTD Multi-Section Templates** - Four FTD templates with multiple sections per node
+- [x] **Phase 6: FTD Multi-Section Templates** - Four FTD templates with multiple sections per node (completed 2026-03-18)
 - [ ] **Phase 7: FTD Complex Templates** - Four FTD templates with novel parsing challenges
 
 ## Phase Details
@@ -146,5 +146,5 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7
 | 3. Pipe-Filtered Command Variants | 2/2 | Complete | 2026-03-18 |
 | 4. FTD Foundation Templates | 0/2 | Not Started | |
 | 5. FTD Tabular Cluster Templates | 0/2 | Not Started | |
-| 6. FTD Multi-Section Templates | 1/2 | In Progress|  |
+| 6. FTD Multi-Section Templates | 2/2 | Complete   | 2026-03-18 |
 | 7. FTD Complex Templates | 0/0 | Not Started | |

@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v2.0
 milestone_name: — FTD Cluster Templates
 status: in-progress
-stopped_at: Completed 06-01-PLAN.md
-last_updated: "2026-03-18T09:04:35Z"
-last_activity: 2026-03-18 — Phase 6 Plan 1 complete, show_snort_statistics + show_asp_inspect-dp_snort (99 total records)
+stopped_at: Completed 06-02-PLAN.md
+last_updated: "2026-03-18T09:10:12Z"
+last_activity: 2026-03-18 — Phase 6 complete, show_interface + show_traffic_drop (15 total records)
 progress:
   total_phases: 7
-  completed_phases: 5
+  completed_phases: 6
   total_plans: 12
-  completed_plans: 11
-  percent: 92
+  completed_plans: 12
+  percent: 100
 ---
 
 # Project State
@@ -21,16 +21,16 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-18)
 
 **Core value:** Every ASA and FTD health/performance command used by get-asa-stats has a working TextFSM template with validated test coverage.
-**Current focus:** v2.0 FTD Cluster Templates — Phase 6 Plan 1 complete
+**Current focus:** v2.0 FTD Cluster Templates — Phase 6 complete
 
 ## Current Position
 
-Phase: 6 (FTD Multi-Section Templates)
-Plan: 1 of 2 complete
-Status: Phase 6 Plan 1 complete — show_snort_statistics + show_asp_inspect-dp_snort (99 total records)
-Last activity: 2026-03-18 — Phase 6 Plan 1 complete, 2 multi-row-per-node templates
+Phase: 6 (FTD Multi-Section Templates) - COMPLETE
+Plan: 2 of 2 complete
+Status: Phase 6 complete — all 4 multi-section templates created (16 cisco_ftd total)
+Last activity: 2026-03-18 — Phase 6 Plan 2 complete, show_interface + show_traffic_drop
 
-Progress: [█████████░] 92%
+Progress: [██████████] 100%
 
 ## Performance Metrics
 
@@ -51,6 +51,7 @@ Progress: [█████████░] 92%
 | Phase 05 P01 | 3min | 2 tasks | 10 files |
 | Phase 05 P02 | 5min | 2 tasks | 10 files |
 | Phase 06 P01 | 3min | 2 tasks | 7 files |
+| Phase 06 P02 | 3min | 2 tasks | 7 files |
 
 ## Accumulated Context
 
@@ -82,6 +83,9 @@ Recent decisions affecting current work:
 - [Phase 06]: Single-record-per-node flattening for counter data when all counter names are unique across sections
 - [Phase 06]: Value Required ID to filter Summary rows in asp inspect-dp snort (Summary lacks numeric ID)
 - [Phase 06]: CPU parenthetical regex handles variable whitespace in 58% ( 57%|  0%) format
+- [Phase 06]: BANDWIDTH/DELAY capture \d+ only (no units) per project convention, differs from ASA
+- [Phase 06]: Pipe-filtered templates (show_traffic_drop) have no NODE or cluster header rules
+- [Phase 06]: show_interface uses \s+ throughout for mixed tab/space FTD indentation
 
 ### Pending Todos
 
@@ -93,6 +97,6 @@ None.
 
 ## Session Continuity
 
-Last session: 2026-03-18T09:04:35Z
-Stopped at: Completed 06-01-PLAN.md
+Last session: 2026-03-18T09:10:12Z
+Stopped at: Completed 06-02-PLAN.md
 Resume file: None
