@@ -1,0 +1,5 @@
+Resource           Current         Peak      Limit        Denied Context
+ Conns                 12345        23456    unlimited         0 System
+ Hosts                 5678         8901     unlimited         0 System
+ IPsec                  123          234     unlimited         0 System
+ MAC Addresses         2345         3456     unlimited         0 System
