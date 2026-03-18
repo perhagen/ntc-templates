@@ -2,16 +2,16 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: — ASA Templates
-status: in-progress
-stopped_at: Completed 05-01-PLAN.md
-last_updated: "2026-03-18T08:33:17Z"
-last_activity: 2026-03-18 — Phase 5 Plan 1 complete, 3 tabular cluster templates (125 records)
+status: completed
+stopped_at: Completed 05-02-PLAN.md
+last_updated: "2026-03-18T08:43:11.547Z"
+last_activity: 2026-03-18 — Phase 5 complete, 6 tabular cluster templates (135 total records)
 progress:
   total_phases: 7
-  completed_phases: 4
+  completed_phases: 5
   total_plans: 10
-  completed_plans: 9
-  percent: 90
+  completed_plans: 10
+  percent: 100
 ---
 
 # Project State
@@ -21,16 +21,16 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-18)
 
 **Core value:** Every ASA and FTD health/performance command used by get-asa-stats has a working TextFSM template with validated test coverage.
-**Current focus:** v2.0 FTD Cluster Templates — Phase 5 in progress
+**Current focus:** v2.0 FTD Cluster Templates — Phase 5 complete
 
 ## Current Position
 
 Phase: 5 (FTD Tabular Cluster Templates)
-Plan: 1 of 2 complete
-Status: Plan 1 done — 3 tabular templates (cpu_core, asp_drop, cluster_resource_usage)
-Last activity: 2026-03-18 — Phase 5 Plan 1 complete, 3 tabular cluster templates (125 records)
+Plan: 2 of 2 complete
+Status: Phase 5 complete — 6 tabular cluster templates (135 total records)
+Last activity: 2026-03-18 — Phase 5 complete, 6 tabular cluster templates (135 total records)
 
-Progress: [█████████░] 90%
+Progress: [██████████] 100%
 
 ## Performance Metrics
 
@@ -49,6 +49,7 @@ Progress: [█████████░] 90%
 | Phase 04 P01 | 4min | 2 tasks | 10 files |
 | Phase 04 P02 | 3min | 2 tasks | 7 files |
 | Phase 05 P01 | 3min | 2 tasks | 10 files |
+| Phase 05 P02 | 5min | 2 tasks | 10 files |
 
 ## Accumulated Context
 
@@ -75,6 +76,8 @@ Recent decisions affecting current work:
 - [Phase 05]: CPU values use [\d.]+ regex for decimal percentages (FTD differs from ASA integers)
 - [Phase 05]: PEAK/LIMIT fields use \S+ to handle N/A and unlimited mixed-type values
 - [Phase 05]: Filldown SECTION with Continue pattern reused from cisco_asa_show_asp_drop
+- [Phase 05]: Hyphenated CLI commands (packet-distribution, tls-offload) must use hyphens in filenames for test framework compatibility
+- [Phase 05]: Summary record with empty strings for fields absent from cluster-wide aggregate line
 
 ### Pending Todos
 
@@ -86,6 +89,6 @@ None.
 
 ## Session Continuity
 
-Last session: 2026-03-18T08:33:17Z
-Stopped at: Completed 05-01-PLAN.md
+Last session: 2026-03-18T08:43:11.542Z
+Stopped at: Completed 05-02-PLAN.md
 Resume file: None
