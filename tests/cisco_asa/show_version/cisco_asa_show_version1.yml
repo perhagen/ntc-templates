@@ -6,7 +6,10 @@ parsed_sample:
     image: "boot:/asa952-204-smp-k8.bin"
     hostname: "asa1"
     uptime: "41 days 19 hours"
-    hardware: "ASAv, 2048 MB RAM, CPU Pentium II 1800 MHz"
+    hardware: "ASAv"
+    mem_size: "2048"
+    asa_extra: "CPU Pentium II 1800 MHz,"
+    firewall_mode: ""
     model: "ASAv10"
     flash: "8192MB"
     interfaces:

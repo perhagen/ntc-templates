@@ -5,6 +5,8 @@ Value IMAGE (\S+)
 Value HOSTNAME (\S+)
 Value UPTIME (.+)
 Value HARDWARE (.+?)
+Value MEM_SIZE (\d+)
+Value ASA_EXTRA (.+)
 Value MODEL (\S+)
 Value FLASH (\S+)
 Value List INTERFACES (\S+)
@@ -15,6 +17,7 @@ Value MAX_VLANS (\d+)
 Value FAILOVER (\S+)
 Value CLUSTER (\S+)
 Value List SERIAL (\S+)
+Value FIREWALL_MODE (\S+)
 Value LAST_MOD (.+)
 
 Start
@@ -23,10 +26,12 @@ Start
   ^Compiled\s+on\s+\w+\s+${COMPILE_DATE}.*
   ^System image file.+"${IMAGE}"
   ^${HOSTNAME} up ${UPTIME}
+  ^Hardware:\s+${HARDWARE},\s+${MEM_SIZE}\s+MB\s+RAM,\s+${ASA_EXTRA}
   ^Hardware:\s+${HARDWARE},?\s*$$
   ^Model Id:\s+${MODEL}
   ^Internal.+Flash,\s${FLASH}
   ^\s*\d+:.\S+\s*${INTERFACES}.*
+  ^Firewall\s+mode:\s${FIREWALL_MODE}
   ^License mode:\s${LICENSE_MODE}
   ^.+License State:\s${LICENSE_STATE}
   ^Maximum Physical.+:\s${MAX_INTF}

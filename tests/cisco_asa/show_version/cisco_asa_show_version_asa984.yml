@@ -1,0 +1,27 @@
+---
+parsed_sample:
+  - version: "9.8(4)"
+    device_mgr_version: "7.8(2)"
+    compile_date: "12-Jun-18"
+    image: "disk0:/asa984-smp-k8.bin"
+    hostname: "cisco-asa"
+    uptime: "180 days 5 hours"
+    hardware: "ASA5525"
+    mem_size: "8192"
+    asa_extra: "CPU Xeon E5 series 2400 MHz, 1 CPU (8 cores)"
+    firewall_mode: ""
+    model: ""
+    flash: "8192MB"
+    interfaces:
+      - "Management0/0"
+      - "GigabitEthernet0/0"
+      - "GigabitEthernet0/1"
+      - "GigabitEthernet0/2"
+    license_mode: ""
+    license_state: ""
+    max_intf: ""
+    max_vlans: ""
+    failover: ""
+    cluster: ""
+    serial: []
+    last_mod: ""

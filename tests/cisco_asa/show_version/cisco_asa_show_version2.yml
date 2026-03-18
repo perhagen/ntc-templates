@@ -7,6 +7,9 @@ parsed_sample:
     hostname: "fw002"
     uptime: "114 days 18 hours"
     hardware: "FPR4K-SM-12"
+    mem_size: ""
+    asa_extra: ""
+    firewall_mode: ""
     model: ""
     flash: ""
     interfaces: []

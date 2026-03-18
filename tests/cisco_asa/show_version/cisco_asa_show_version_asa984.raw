@@ -1,0 +1,18 @@
+Cisco Adaptive Security Appliance Software Version 9.8(4)
+Device Manager Version 7.8(2)
+
+Compiled on Tue 12-Jun-18 13:45 PDT by builders
+System image file is "disk0:/asa984-smp-k8.bin"
+Config file at boot was "startup-config"
+
+cisco-asa up 180 days 5 hours
+
+Hardware:   ASA5525, 8192 MB RAM, CPU Xeon E5 series 2400 MHz, 1 CPU (8 cores)
+Internal ATA Compact Flash, 8192MB
+Slot 1: ATA Compact Flash, 8192MB
+BIOS Flash Firmware Hub @ 0x0, 0KB
+
+ 0: Ext: Management0/0       : address is 70b3.17ff.6540, irq 11
+ 1: Ext: GigabitEthernet0/0  : address is 70b3.17ff.6541, irq 10
+ 2: Ext: GigabitEthernet0/1  : address is 70b3.17ff.6542, irq 11
+ 3: Ext: GigabitEthernet0/2  : address is 70b3.17ff.6543, irq 11

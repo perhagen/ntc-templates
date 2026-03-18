@@ -6,7 +6,10 @@ parsed_sample:
     image: "disk0:/asa9-16-3-19-lfbff-k8.SPA"
     hostname: "asa1"
     uptime: "1 year 97 days"
-    hardware: "ISA-3000-2C2F, 8192 MB RAM, CPU Atom C2000 series 1250 MHz, 1 CPU (4 cores)"
+    hardware: "ISA-3000-2C2F"
+    mem_size: "8192"
+    asa_extra: "CPU Atom C2000 series 1250 MHz, 1 CPU (4 cores)"
+    firewall_mode: ""
     model: ""
     flash: "14336MB"
     interfaces:
