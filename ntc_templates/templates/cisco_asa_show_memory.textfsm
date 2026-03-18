@@ -1,0 +1,13 @@
+Value FREE_MEMORY (\d+)
+Value FREE_MEMORY_PERCENT (\d+)
+Value USED_MEMORY (\d+)
+Value USED_MEMORY_PERCENT (\d+)
+Value TOTAL_MEMORY (\d+)
+
+Start
+  ^Free\s+memory:\s+${FREE_MEMORY}\s+bytes\s+\(${FREE_MEMORY_PERCENT}%\)
+  ^Used\s+memory:\s+${USED_MEMORY}\s+bytes\s+\(${USED_MEMORY_PERCENT}%\)
+  ^Total\s+memory:\s+${TOTAL_MEMORY}\s+bytes
+  ^-+\s+-+
+  ^\s*$$
+  ^. -> Error
