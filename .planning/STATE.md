@@ -2,16 +2,16 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: — ASA Templates
-status: completed
-stopped_at: Completed 06-02-PLAN.md
-last_updated: "2026-03-18T09:15:50.779Z"
-last_activity: 2026-03-18 — Phase 6 Plan 2 complete, show_interface + show_traffic_drop
+status: in-progress
+stopped_at: Completed 07-01-PLAN.md
+last_updated: "2026-03-18T09:37:58Z"
+last_activity: 2026-03-18 — Phase 7 Plan 1 complete, show_route + load-monitor + health
 progress:
   total_phases: 7
   completed_phases: 6
-  total_plans: 12
-  completed_plans: 12
-  percent: 100
+  total_plans: 14
+  completed_plans: 13
+  percent: 93
 ---
 
 # Project State
@@ -21,16 +21,16 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-18)
 
 **Core value:** Every ASA and FTD health/performance command used by get-asa-stats has a working TextFSM template with validated test coverage.
-**Current focus:** v2.0 FTD Cluster Templates — Phase 6 complete
+**Current focus:** v2.0 FTD Cluster Templates — Phase 7 Plan 1 complete
 
 ## Current Position
 
-Phase: 6 (FTD Multi-Section Templates) - COMPLETE
-Plan: 2 of 2 complete
-Status: Phase 6 complete — all 4 multi-section templates created (16 cisco_ftd total)
-Last activity: 2026-03-18 — Phase 6 Plan 2 complete, show_interface + show_traffic_drop
+Phase: 7 (FTD Complex Templates) - IN PROGRESS
+Plan: 1 of 2 complete
+Status: Phase 7 Plan 1 complete — show_route, load-monitor, health (19 cisco_ftd total)
+Last activity: 2026-03-18 — Phase 7 Plan 1 complete, show_route + load-monitor + health
 
-Progress: [██████████] 100%
+Progress: [█████████░] 93%
 
 ## Performance Metrics
 
@@ -52,6 +52,7 @@ Progress: [██████████] 100%
 | Phase 05 P02 | 5min | 2 tasks | 10 files |
 | Phase 06 P01 | 3min | 2 tasks | 7 files |
 | Phase 06 P02 | 3min | 2 tasks | 7 files |
+| Phase 07 P01 | 4min | 2 tasks | 10 files |
 
 ## Accumulated Context
 
@@ -86,6 +87,10 @@ Recent decisions affecting current work:
 - [Phase 06]: BANDWIDTH/DELAY capture \d+ only (no units) per project convention, differs from ASA
 - [Phase 06]: Pipe-filtered templates (show_traffic_drop) have no NODE or cluster header rules
 - [Phase 06]: show_interface uses \s+ throughout for mixed tab/space FTD indentation
+- [Phase 07]: Wide-format matrix parsing with STATUS_0/1/2 columns for health template
+- [Phase 07]: NAME captures first word only for multi-word entries (Unit overall -> Unit, Cluster overall -> Cluster)
+- [Phase 07]: INTERVAL captured via ^${INTERVAL}: regex on section header lines for Filldown
+- [Phase 07]: load-monitor and health are native cluster commands (no NODE field, no cluster-exec prefix)
 
 ### Pending Todos
 
@@ -97,6 +102,6 @@ None.
 
 ## Session Continuity
 
-Last session: 2026-03-18T09:10:12Z
-Stopped at: Completed 06-02-PLAN.md
+Last session: 2026-03-18T09:37:58Z
+Stopped at: Completed 07-01-PLAN.md
 Resume file: None

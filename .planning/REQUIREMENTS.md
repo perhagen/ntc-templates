@@ -66,9 +66,9 @@ Platform: cisco_ftd. Source: ftd_device_responses.yaml.
 
 ### Complex Templates (Phase 7)
 
-- [ ] **FTD-16**: TextFSM template for `show route` with NODE + standard routing table fields
-- [ ] **FTD-17**: TextFSM template for `show cluster info load-monitor` with unit mapping + interval tables
-- [ ] **FTD-18**: TextFSM template for `show cluster info health` with member mapping, interface/service health matrices
+- [x] **FTD-16**: TextFSM template for `show route` with NODE + standard routing table fields
+- [x] **FTD-17**: TextFSM template for `show cluster info load-monitor` with unit mapping + interval tables
+- [x] **FTD-18**: TextFSM template for `show cluster info health` with member mapping, interface/service health matrices
 - [ ] **FTD-19**: TextFSM template for `show crypto accelerator statistics` with NODE + capability/global/per-accelerator fields
 
 ### FTD Index and Test Infrastructure
