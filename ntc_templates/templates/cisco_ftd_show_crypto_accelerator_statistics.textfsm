@@ -60,8 +60,8 @@ Start
   ^\s*${NODE}(?:\(LOCAL\))?:\*{5,}
   ^Crypto\s+Accelerator\s+Status
   ^-+
-  ^\[Capability\] -> Capability
-  ^\[Accelerator\s+${ACCEL_ID}\] -> AccelTop
+  ^\s*\[Capability\] -> Capability
+  ^\s*\[Accelerator\s+${ACCEL_ID}\] -> AccelTop
   ^\s*$$
   ^. -> Error
 
@@ -72,7 +72,7 @@ Capability
   ^\s+Max\s+accelerators:\s+${CAP_MAX_ACCEL}
   ^\s+Max\s+crypto\s+throughput:\s+${CAP_MAX_THROUGHPUT}
   ^\s+Max\s+crypto\s+connections:\s+${CAP_MAX_CONNS}
-  ^\[Global\s+Statistics\] -> GlobalStats
+  ^\s*\[Global\s+Statistics\] -> GlobalStats
   ^\s*$$
 
 GlobalStats
@@ -83,7 +83,7 @@ GlobalStats
   ^\s+Output\s+packets:\s+${GLOBAL_OUTPUT_PKTS}
   ^\s+Output\s+error\s+packets:\s+${GLOBAL_OUTPUT_ERROR_PKTS}
   ^\s+Output\s+bytes:\s+${GLOBAL_OUTPUT_BYTES}
-  ^\[Accelerator\s+${ACCEL_ID}\] -> AccelTop
+  ^\s*\[Accelerator\s+${ACCEL_ID}\] -> AccelTop
   ^\s*$$
 
 AccelTop
@@ -96,7 +96,7 @@ AccelTop
   ^\s+Encryption\s+hardware
   ^\s+AE\s+microcode
   ^\s+SE\s+SSL\s+microcode
-  ^\[Input\s+statistics\] -> AccelInput
+  ^\s*\[Input\s+statistics\] -> AccelInput
   ^\s*$$
 
 AccelInput
@@ -105,7 +105,7 @@ AccelInput
   ^\s+Input\s+hashed
   ^\s+Decrypted\s+packets:\s+${DECRYPTED_PKTS}
   ^\s+Decrypted\s+bytes:\s+${DECRYPTED_BYTES}
-  ^\[Output\s+statistics\] -> AccelOutput
+  ^\s*\[Output\s+statistics\] -> AccelOutput
   ^\s*$$
 
 AccelOutput
@@ -115,8 +115,8 @@ AccelOutput
   ^\s+Output\s+hashed
   ^\s+Encrypted\s+packets:\s+${ENCRYPTED_PKTS}
   ^\s+Encrypted\s+bytes:\s+${ENCRYPTED_BYTES}
-  ^\[Offloaded\s+Input\s+statistics -> OffloadInput
-  ^\[Diffie-Hellman\s+statistics\] -> DH
+  ^\s*\[Offloaded\s+Input\s+statistics -> OffloadInput
+  ^\s*\[Diffie-Hellman\s+statistics\] -> DH
   ^\s*$$
 
 OffloadInput
@@ -125,7 +125,7 @@ OffloadInput
   ^\s+Input\s+hashed
   ^\s+Decrypted\s+packets:\s+${OFFLOAD_DEC_PKTS}
   ^\s+Decrypted\s+bytes:\s+${OFFLOAD_DEC_BYTES}
-  ^\[Offloaded\s+Output\s+statistics -> OffloadOutput
+  ^\s*\[Offloaded\s+Output\s+statistics -> OffloadOutput
   ^\s*$$
 
 OffloadOutput
@@ -135,13 +135,13 @@ OffloadOutput
   ^\s+Encrypted\s+packets:\s+${OFFLOAD_ENC_PKTS}
   ^\s+Encrypted\s+bytes:\s+${OFFLOAD_ENC_BYTES}
   ^\s+Total\s+dropped\s+packets:
-  ^\[Diffie-Hellman\s+statistics\] -> DH
+  ^\s*\[Diffie-Hellman\s+statistics\] -> DH
   ^\s*$$
 
 DH
   ^\s+Keys\s+generated:\s+${DH_KEYS_GEN}
   ^\s+Secret\s+keys\s+derived:\s+${DH_SECRETS}
-  ^\[RSA\s+statistics\] -> RSA
+  ^\s*\[RSA\s+statistics\] -> RSA
   ^\s*$$
 
 RSA
@@ -152,33 +152,33 @@ RSA
   ^\s+Encrypted\s+bytes:\s+${RSA_ENC_BYTES}
   ^\s+Decrypted\s+packets:\s+${RSA_DEC_PKTS}
   ^\s+Decrypted\s+bytes:\s+${RSA_DEC_BYTES}
-  ^\[ECDSA\s+statistics\] -> ECDSA
+  ^\s*\[ECDSA\s+statistics\] -> ECDSA
   ^\s*$$
 
 ECDSA
   ^\s+Keys\s+generated:\s+${ECDSA_KEYS_GEN}
   ^\s+Signatures:\s+${ECDSA_SIGS}
   ^\s+Verifications:\s+${ECDSA_VERIFS}
-  ^\[EDDSA\s+statistics\] -> EDDSA
+  ^\s*\[EDDSA\s+statistics\] -> EDDSA
   ^\s*$$
 
 EDDSA
   ^\s+Keys\s+generated:\s+${EDDSA_KEYS_GEN}
   ^\s+Signatures:\s+${EDDSA_SIGS}
   ^\s+Verifications:\s+${EDDSA_VERIFS}
-  ^\[SSL\s+statistics\] -> SSL
+  ^\s*\[SSL\s+statistics\] -> SSL
   ^\s*$$
 
 SSL
   ^\s+Outbound\s+records:\s+${SSL_OUTBOUND}
   ^\s+Inbound\s+records:\s+${SSL_INBOUND}
-  ^\[RNG\s+statistics\] -> RNG
+  ^\s*\[RNG\s+statistics\] -> RNG
   ^\s*$$
 
 RNG
   ^\s+Random\s+number\s+requests:\s+${RNG_REQUESTS}
   ^\s+Random\s+number\s+request\s+failures:\s+${RNG_FAILURES}
-  ^\[HMAC\s+statistics\] -> HMAC
+  ^\s*\[HMAC\s+statistics\] -> HMAC
   ^\s*$$
 
 HMAC

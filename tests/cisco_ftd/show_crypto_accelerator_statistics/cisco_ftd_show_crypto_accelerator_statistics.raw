@@ -1,0 +1,412 @@
+fp3140-1(LOCAL):******************************************************
+
+Crypto Accelerator Status
+-------------------------
+[Capability]
+   Supports hardware crypto: True
+   Supported TLS Offload Mode: HARDWARE
+   Supports modular hardware crypto: False
+   Max accelerators: 3
+   Max crypto throughput: 10000 Mbps
+   Max crypto connections: 20000
+[Global Statistics]
+   Number of active accelerators: 2
+   Number of non-operational accelerators: 0
+   Input packets: 38979868
+   Input bytes: 492176102771
+   Output packets: 38951088
+   Output error packets: 0
+   Output bytes: 492104592662
+
+[Accelerator 0]
+   Status: OK
+   Software crypto engine
+   Slot: 0
+   Active time: 85045 seconds
+   Total crypto transforms: 0
+   Total dropped packets: 0
+   [Input statistics]
+      Input packets: 0
+      Input bytes: 0
+      Input hashed packets: 0
+      Input hashed bytes: 0
+      Decrypted packets: 0
+      Decrypted bytes: 0
+   [Output statistics]
+      Output packets: 0
+      Output bad packets: 0
+      Output bytes: 0
+      Output hashed packets: 0
+      Output hashed bytes: 0
+      Encrypted packets: 0
+      Encrypted bytes: 0
+   [Diffie-Hellman statistics]
+      Keys generated: 0
+      Secret keys derived: 0
+   [RSA statistics]
+      Keys generated: 0
+      Signatures: 0
+      Verifications: 0
+      Encrypted packets: 0
+      Encrypted bytes: 0
+      Decrypted packets: 0
+      Decrypted bytes: 0
+   [ECDSA statistics]
+      Keys generated: 0
+      Signatures: 0
+      Verifications: 0
+   [EDDSA statistics]
+      Keys generated: 0
+      Signatures: 0
+      Verifications: 0
+   [SSL statistics]
+      Outbound records: 0
+      Inbound records: 0
+   [RNG statistics]
+      Random number requests: 0
+      Random number request failures: 0
+   [HMAC statistics]
+      HMAC requests: 0
+
+[Accelerator 1]
+   Status: OK
+   Encryption hardware device : Cisco ASA Crypto on-board accelerator (revision 0x1)
+                             AE microcode        : CNN5x-MC-AE-MAIN-0007
+                             SE SSL microcode    : CNN5x-MC-SE-SSL-0018
+   Slot: 1
+   Active time: 85045 seconds
+   Total crypto transforms: 79185621
+   Total dropped packets: 0
+   [Input statistics]
+      Input packets: 38979886
+      Input bytes: 492245738038
+      Input hashed packets: 0
+      Input hashed bytes: 0
+      Decrypted packets: 38979886
+      Decrypted bytes: 492176306035
+   [Output statistics]
+      Output packets: 38951102
+      Output bad packets: 0
+      Output bytes: 492106535260
+      Output hashed packets: 0
+      Output hashed bytes: 0
+      Encrypted packets: 38951104
+      Encrypted bytes: 492104793398
+   [Offloaded Input statistics, Pipe 0]
+      Input packets: 0
+      Input bytes: 0
+      Input hashed packets: 0
+      Input hashed bytes: 0
+      Decrypted packets: 0
+      Decrypted bytes: 0
+   [Offloaded Output statistics, Pipe 0]
+      Output packets: 0
+      Output bytes: 0
+      Output hashed packets: 0
+      Output hashed bytes: 0
+      Encrypted packets: 0
+      Encrypted bytes: 0
+   Total dropped packets: 0
+   [Diffie-Hellman statistics]
+      Keys generated: 0
+      Secret keys derived: 0
+   [RSA statistics]
+      Keys generated: 0
+      Signatures: 0
+      Verifications: 0
+      Encrypted packets: 0
+      Encrypted bytes: 0
+      Decrypted packets: 1216691
+      Decrypted bytes: 58401168
+   [ECDSA statistics]
+      Keys generated: 0
+      Signatures: 0
+      Verifications: 0
+   [EDDSA statistics]
+      Keys generated: 0
+      Signatures: 0
+      Verifications: 0
+   [SSL statistics]
+      Outbound records: 38951109
+      Inbound records: 38979892
+   [RNG statistics]
+      Random number requests: 37935
+      Random number request failures: 0
+   [HMAC statistics]
+      HMAC requests: 0
+
+
+fp3140-2:*************************************************************
+
+Crypto Accelerator Status
+-------------------------
+[Capability]
+   Supports hardware crypto: True
+   Supported TLS Offload Mode: HARDWARE
+   Supports modular hardware crypto: False
+   Max accelerators: 3
+   Max crypto throughput: 10000 Mbps
+   Max crypto connections: 20000
+[Global Statistics]
+   Number of active accelerators: 2
+   Number of non-operational accelerators: 0
+   Input packets: 39503810
+   Input bytes: 498798110872
+   Output packets: 39558804
+   Output error packets: 0
+   Output bytes: 498903264960
+
+[Accelerator 0]
+   Status: OK
+   Software crypto engine
+   Slot: 0
+   Active time: 409100 seconds
+   Total crypto transforms: 0
+   Total dropped packets: 0
+   [Input statistics]
+      Input packets: 0
+      Input bytes: 0
+      Input hashed packets: 0
+      Input hashed bytes: 0
+      Decrypted packets: 0
+      Decrypted bytes: 0
+   [Output statistics]
+      Output packets: 0
+      Output bad packets: 0
+      Output bytes: 0
+      Output hashed packets: 0
+      Output hashed bytes: 0
+      Encrypted packets: 0
+      Encrypted bytes: 0
+   [Diffie-Hellman statistics]
+      Keys generated: 0
+      Secret keys derived: 0
+   [RSA statistics]
+      Keys generated: 0
+      Signatures: 0
+      Verifications: 0
+      Encrypted packets: 0
+      Encrypted bytes: 0
+      Decrypted packets: 0
+      Decrypted bytes: 0
+   [ECDSA statistics]
+      Keys generated: 0
+      Signatures: 0
+      Verifications: 0
+   [EDDSA statistics]
+      Keys generated: 0
+      Signatures: 0
+      Verifications: 0
+   [SSL statistics]
+      Outbound records: 0
+      Inbound records: 0
+   [RNG statistics]
+      Random number requests: 0
+      Random number request failures: 0
+   [HMAC statistics]
+      HMAC requests: 0
+
+[Accelerator 1]
+   Status: OK
+   Encryption hardware device : Cisco ASA Crypto on-board accelerator (revision 0x1)
+                             AE microcode        : CNN5x-MC-AE-MAIN-0007
+                             SE SSL microcode    : CNN5x-MC-SE-SSL-0018
+   Slot: 1
+   Active time: 409100 seconds
+   Total crypto transforms: 80334545
+   Total dropped packets: 0
+   [Input statistics]
+      Input packets: 39503823
+      Input bytes: 498802583024
+      Input hashed packets: 0
+      Input hashed bytes: 0
+      Decrypted packets: 39503826
+      Decrypted bytes: 498798333672
+   [Output statistics]
+      Output packets: 39558817
+      Output bad packets: 0
+      Output bytes: 499040587776
+      Output hashed packets: 0
+      Output hashed bytes: 0
+      Encrypted packets: 39558819
+      Encrypted bytes: 498903385104
+   [Offloaded Input statistics, Pipe 0]
+      Input packets: 0
+      Input bytes: 0
+      Input hashed packets: 0
+      Input hashed bytes: 0
+      Decrypted packets: 0
+      Decrypted bytes: 0
+   [Offloaded Output statistics, Pipe 0]
+      Output packets: 0
+      Output bytes: 0
+      Output hashed packets: 0
+      Output hashed bytes: 0
+      Encrypted packets: 0
+      Encrypted bytes: 0
+   Total dropped packets: 0
+   [Diffie-Hellman statistics]
+      Keys generated: 0
+      Secret keys derived: 0
+   [RSA statistics]
+      Keys generated: 0
+      Signatures: 0
+      Verifications: 0
+      Encrypted packets: 0
+      Encrypted bytes: 0
+      Decrypted packets: 1233458
+      Decrypted bytes: 59205984
+   [ECDSA statistics]
+      Keys generated: 0
+      Signatures: 0
+      Verifications: 0
+   [EDDSA statistics]
+      Keys generated: 0
+      Signatures: 0
+      Verifications: 0
+   [SSL statistics]
+      Outbound records: 39558827
+      Inbound records: 39503837
+   [RNG statistics]
+      Random number requests: 38442
+      Random number request failures: 0
+   [HMAC statistics]
+      HMAC requests: 0
+
+
+fp3140-3:*************************************************************
+
+Crypto Accelerator Status
+-------------------------
+[Capability]
+   Supports hardware crypto: True
+   Supported TLS Offload Mode: HARDWARE
+   Supports modular hardware crypto: False
+   Max accelerators: 3
+   Max crypto throughput: 10000 Mbps
+   Max crypto connections: 20000
+[Global Statistics]
+   Number of active accelerators: 2
+   Number of non-operational accelerators: 0
+   Input packets: 39642135
+   Input bytes: 500549235629
+   Output packets: 39611204
+   Output error packets: 0
+   Output bytes: 500444760322
+
+[Accelerator 0]
+   Status: OK
+   Software crypto engine
+   Slot: 0
+   Active time: 408577 seconds
+   Total crypto transforms: 0
+   Total dropped packets: 0
+   [Input statistics]
+      Input packets: 0
+      Input bytes: 0
+      Input hashed packets: 0
+      Input hashed bytes: 0
+      Decrypted packets: 0
+      Decrypted bytes: 0
+   [Output statistics]
+      Output packets: 0
+      Output bad packets: 0
+      Output bytes: 0
+      Output hashed packets: 0
+      Output hashed bytes: 0
+      Encrypted packets: 0
+      Encrypted bytes: 0
+   [Diffie-Hellman statistics]
+      Keys generated: 0
+      Secret keys derived: 0
+   [RSA statistics]
+      Keys generated: 0
+      Signatures: 0
+      Verifications: 0
+      Encrypted packets: 0
+      Encrypted bytes: 0
+      Decrypted packets: 0
+      Decrypted bytes: 0
+   [ECDSA statistics]
+      Keys generated: 0
+      Signatures: 0
+      Verifications: 0
+   [EDDSA statistics]
+      Keys generated: 0
+      Signatures: 0
+      Verifications: 0
+   [SSL statistics]
+      Outbound records: 0
+      Inbound records: 0
+   [RNG statistics]
+      Random number requests: 0
+      Random number request failures: 0
+   [HMAC statistics]
+      HMAC requests: 0
+
+[Accelerator 1]
+   Status: OK
+   Encryption hardware device : Cisco ASA Crypto on-board accelerator (revision 0x1)
+                             AE microcode        : CNN5x-MC-AE-MAIN-0007
+                             SE SSL microcode    : CNN5x-MC-SE-SSL-0018
+   Slot: 1
+   Active time: 408577 seconds
+   Total crypto transforms: 80529640
+   Total dropped packets: 0
+   [Input statistics]
+      Input packets: 39642142
+      Input bytes: 500618752394
+      Input hashed packets: 0
+      Input hashed bytes: 0
+      Decrypted packets: 39642143
+      Decrypted bytes: 500549336733
+   [Output statistics]
+      Output packets: 39611217
+      Output bad packets: 0
+      Output bytes: 500446687940
+      Output hashed packets: 0
+      Output hashed bytes: 0
+      Encrypted packets: 39611219
+      Encrypted bytes: 500444962050
+   [Offloaded Input statistics, Pipe 0]
+      Input packets: 0
+      Input bytes: 0
+      Input hashed packets: 0
+      Input hashed bytes: 0
+      Decrypted packets: 0
+      Decrypted bytes: 0
+   [Offloaded Output statistics, Pipe 0]
+      Output packets: 0
+      Output bytes: 0
+      Output hashed packets: 0
+      Output hashed bytes: 0
+      Encrypted packets: 0
+      Encrypted bytes: 0
+   Total dropped packets: 0
+   [Diffie-Hellman statistics]
+      Keys generated: 0
+      Secret keys derived: 0
+   [RSA statistics]
+      Keys generated: 0
+      Signatures: 0
+      Verifications: 0
+      Encrypted packets: 0
+      Encrypted bytes: 0
+      Decrypted packets: 1237712
+      Decrypted bytes: 59410176
+   [ECDSA statistics]
+      Keys generated: 0
+      Signatures: 0
+      Verifications: 0
+   [EDDSA statistics]
+      Keys generated: 0
+      Signatures: 0
+      Verifications: 0
+   [SSL statistics]
+      Outbound records: 39611226
+      Inbound records: 39642153
+   [RNG statistics]
+      Random number requests: 38564
+      Random number request failures: 0
+   [HMAC statistics]
+      HMAC requests: 0
