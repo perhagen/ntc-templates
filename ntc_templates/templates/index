@@ -264,6 +264,7 @@ cisco_ftd_show_vpn-sessiondb_anyconnect.textfsm, .*, cisco_ftd, sh[[ow]] vpn-[[s
 cisco_ftd_show_cluster_resource_usage.textfsm, .*, cisco_ftd, sh[[ow]] cl[[uster]] r[[esource]] u[[sage]]
 cisco_ftd_show_cluster_conn_count.textfsm, .*, cisco_ftd, sh[[ow]] cl[[uster]] co[[nn]] co[[unt]]
 cisco_ftd_show_cluster_cpu_usage.textfsm, .*, cisco_ftd, sh[[ow]] cl[[uster]] cp[[u]] u[[sage]]
+cisco_ftd_show_snort_statistics.textfsm, .*, cisco_ftd, (?:cl[[uster]]\s+e[[xec]]\s+)?sh[[ow]] sn[[ort]] st[[atistics]]
 cisco_ftd_show_cluster_memory.textfsm, .*, cisco_ftd, sh[[ow]] cl[[uster]] me[[mory]]
 cisco_ftd_show_asp_drop.textfsm, .*, cisco_ftd, (?:cl[[uster]]\s+e[[xec]]\s+)?sh[[ow]] as[[p]] d[[rop]]
 cisco_ftd_show_cpu_core.textfsm, .*, cisco_ftd, (?:cl[[uster]]\s+e[[xec]]\s+)?sh[[ow]] cp[[u]] co[[re]]

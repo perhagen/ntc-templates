@@ -1,0 +1,41 @@
+Value Filldown NODE (\S+?)
+Value PASSED_PACKETS (\d+)
+Value BLOCKED_PACKETS (\d+)
+Value INJECTED_PACKETS (\d+)
+Value BYPASSED_SNORT_DOWN (\d+)
+Value BYPASSED_SNORT_BUSY (\d+)
+Value FAST_FORWARDED_FLOWS (\d+)
+Value BLACKLISTED_FLOWS (\d+)
+Value START_OF_FLOW_EVENTS (\d+)
+Value END_OF_FLOW_EVENTS (\d+)
+Value DENIED_FLOW_EVENTS (\d+)
+Value FRAMES_FWD_TO_SNORT_BEFORE_DROP (\d+)
+Value INJECT_PACKETS_DROPPED (\d+)
+Value TCP_ACK_BYPASS_PACKETS (\d+)
+Value TCP_META_ACK_PACKETS (\d+)
+Value PORTSCAN_EVENTS (\d+)
+Value PACKET_DECODE_OPTIMIZED (\d+)
+Value Required PACKET_DECODE_LEGACY (\d+)
+
+Start
+  ^\s*${NODE}(?:\(LOCAL\))?:\*{5,}
+  ^\s*(Packet|Flow|Miscellaneous)\s+Counters:\s*$$
+  ^\s+Passed\s+Packets\s+${PASSED_PACKETS}\s*$$
+  ^\s+Blocked\s+Packets\s+${BLOCKED_PACKETS}\s*$$
+  ^\s+Injected\s+Packets\s+${INJECTED_PACKETS}\s*$$
+  ^\s+Packets\s+bypassed\s+\(Snort\s+Down\)\s+${BYPASSED_SNORT_DOWN}\s*$$
+  ^\s+Packets\s+bypassed\s+\(Snort\s+Busy\)\s+${BYPASSED_SNORT_BUSY}\s*$$
+  ^\s+Fast-Forwarded\s+Flows\s+${FAST_FORWARDED_FLOWS}\s*$$
+  ^\s+Blacklisted\s+Flows\s+${BLACKLISTED_FLOWS}\s*$$
+  ^\s+Start-of-Flow\s+events\s+${START_OF_FLOW_EVENTS}\s*$$
+  ^\s+End-of-Flow\s+events\s+${END_OF_FLOW_EVENTS}\s*$$
+  ^\s+Denied\s+flow\s+events\s+${DENIED_FLOW_EVENTS}\s*$$
+  ^\s+Frames\s+forwarded\s+to\s+Snort\s+before\s+drop\s+${FRAMES_FWD_TO_SNORT_BEFORE_DROP}\s*$$
+  ^\s+Inject\s+packets\s+dropped\s+${INJECT_PACKETS_DROPPED}\s*$$
+  ^\s+TCP\s+Ack\s+bypass\s+Packets\s+${TCP_ACK_BYPASS_PACKETS}\s*$$
+  ^\s+TCP\s+Meta-Ack\s+Packets\s+${TCP_META_ACK_PACKETS}\s*$$
+  ^\s+Portscan\s+Events\s+${PORTSCAN_EVENTS}\s*$$
+  ^\s+Packet\s+decode\s+optimized\s+${PACKET_DECODE_OPTIMIZED}\s*$$
+  ^\s+Packet\s+decode\s+legacy\s+${PACKET_DECODE_LEGACY}\s*$$ -> Record
+  ^\s*$$
+  ^. -> Error

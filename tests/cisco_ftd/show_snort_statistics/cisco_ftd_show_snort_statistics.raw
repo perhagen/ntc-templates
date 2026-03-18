@@ -1,0 +1,76 @@
+fp3140-1(LOCAL):******************************************************
+
+Packet Counters:
+  Passed Packets                                              647901931
+  Blocked Packets                                              10899588
+  Injected Packets                                             10899588
+  Packets bypassed (Snort Down)                                       0
+  Packets bypassed (Snort Busy)                                       0
+
+Flow Counters:
+  Fast-Forwarded Flows                                                0
+  Blacklisted Flows                                                   0
+
+Miscellaneous Counters:
+  Start-of-Flow events                                                0
+  End-of-Flow events                                            1214889
+  Denied flow events                                                  0
+  Frames forwarded to Snort before drop                               0
+  Inject packets dropped                                              0
+  TCP Ack bypass Packets                                       58451257
+  TCP Meta-Ack Packets                                         58341945
+  Portscan Events                                                     0
+  Packet decode optimized                                     657198447
+  Packet decode legacy                                           386641
+
+
+fp3140-2:*************************************************************
+
+Packet Counters:
+  Passed Packets                                              833947302
+  Blocked Packets                                              14774732
+  Injected Packets                                             14774672
+  Packets bypassed (Snort Down)                                       0
+  Packets bypassed (Snort Busy)                                       0
+
+Flow Counters:
+  Fast-Forwarded Flows                                                4
+  Blacklisted Flows                                                 267
+
+Miscellaneous Counters:
+  Start-of-Flow events                                                0
+  End-of-Flow events                                            1643285
+  Denied flow events                                                  0
+  Frames forwarded to Snort before drop                               0
+  Inject packets dropped                                              0
+  TCP Ack bypass Packets                                       72243325
+  TCP Meta-Ack Packets                                         72130683
+  Portscan Events                                                     0
+  Packet decode optimized                                     846705669
+  Packet decode legacy                                           375890
+
+
+fp3140-3:*************************************************************
+
+Packet Counters:
+  Passed Packets                                              836561999
+  Blocked Packets                                              14822276
+  Injected Packets                                             14822165
+  Packets bypassed (Snort Down)                                       0
+  Packets bypassed (Snort Busy)                                       0
+
+Flow Counters:
+  Fast-Forwarded Flows                                                6
+  Blacklisted Flows                                                 269
+
+Miscellaneous Counters:
+  Start-of-Flow events                                                0
+  End-of-Flow events                                            1648019
+  Denied flow events                                                  0
+  Frames forwarded to Snort before drop                               0
+  Inject packets dropped                                              0
+  TCP Ack bypass Packets                                       72361081
+  TCP Meta-Ack Packets                                         72359146
+  Portscan Events                                                     0
+  Packet decode optimized                                     849362803
+  Packet decode legacy                                           375792
