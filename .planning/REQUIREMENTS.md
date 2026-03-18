@@ -1,0 +1,88 @@
+# Requirements: ASA/FTD Templates (Private Fork)
+
+**Defined:** 2026-03-17
+**Core Value:** Every ASA health/performance command used by get-asa-stats has a working TextFSM template with validated test coverage.
+
+## v1 Requirements
+
+Requirements for initial release. Each maps to roadmap phases.
+
+### Simple New Templates
+
+- [ ] **TMPL-01**: TextFSM template for `show cpu` capturing CPU_5SEC, CPU_1MIN, CPU_5MIN
+- [ ] **TMPL-02**: TextFSM template for `show conn count` capturing CURRENT, MOST_USED
+- [ ] **TMPL-03**: TextFSM template for `show clock` capturing TIME, TIMEZONE, DAY_OF_WEEK, MONTH, DAY, YEAR
+- [ ] **TMPL-04**: TextFSM template for `show memory` capturing FREE_MEMORY, FREE_MEMORY_PERCENT, USED_MEMORY, USED_MEMORY_PERCENT, TOTAL_MEMORY
+- [ ] **TMPL-05**: TextFSM template for `show cpu core` capturing CORE, CPU_5SEC, CPU_1MIN, CPU_5MIN per core
+
+### Upstream Template Replacements
+
+- [ ] **TMPL-06**: Replacement TextFSM template for `show version` capturing VERSION, UPTIME, HOSTNAME, HARDWARE, IMAGE (plus nice-to-have fields)
+- [ ] **TMPL-07**: Replacement TextFSM template for `show resource usage` capturing RESOURCE, CURRENT, PEAK, LIMIT, DENIED, CONTEXT per row
+- [ ] **TMPL-08**: Replacement TextFSM template for `show asp drop` using row-based design with SECTION, REASON_DESCRIPTION, REASON_CODE, COUNT per drop reason
+- [ ] **TMPL-09**: Replacement TextFSM template for `show interface` capturing 20+ fields including traffic stats, rates, and hardware counters
+
+### Pipe-Filtered Command Variants
+
+- [ ] **TMPL-10**: TextFSM template for `show resource usage detail memory` (synthetic name for `show resource usage detail | i Resource|memory`)
+- [ ] **TMPL-11**: TextFSM template for `show traffic summary` (synthetic name for `show traffic | i 1 minute|Data|side`) with Filldown for INTERFACE
+- [ ] **TMPL-12**: TextFSM template for `show traffic drop` (synthetic name for `show traffic | i drop`) capturing DROP_RATE, TOTAL_DROPPED
+
+### Index and Test Infrastructure
+
+- [ ] **INFR-01**: All 12 templates registered in `ntc_templates/templates/index` with correct ordering (longest filename first) and abbreviation syntax
+- [ ] **INFR-02**: Test fixture pair (.raw + .yml) for each template using mock output from get-asa-stats
+- [ ] **INFR-03**: All YAML fixture values quoted as strings per ntc-templates convention
+- [ ] **INFR-04**: All templates pass `pytest tests/` including index order, fixture existence, and structured data validation tests
+
+## v2 Requirements
+
+Deferred to future release. Tracked but not in current roadmap.
+
+### Extended Coverage
+
+- **EXT-01**: FTD-specific templates for commands unique to FTD
+- **EXT-02**: Additional ASA commands beyond get-asa-stats scope
+- **EXT-03**: Backward compatibility with all upstream test fixtures for replaced templates
+
+## Out of Scope
+
+| Feature | Reason |
+|---------|--------|
+| Upstream PR to ntc-templates | Private fork — custom templates for specific ASA version |
+| Numeric type parsing in TextFSM | Anti-feature — consumer handles type conversion |
+| Unit strings in captured values | Capture numbers only; units are implicit |
+| Combined templates for filtered/unfiltered variants | Synthetic names keep templates simple |
+| Modifying ntc-templates test framework | Must work within existing framework |
+
+## Traceability
+
+Which phases cover which requirements. Updated during roadmap creation.
+
+| Requirement | Phase | Status |
+|-------------|-------|--------|
+| TMPL-01 | Phase 1 | Pending |
+| TMPL-02 | Phase 1 | Pending |
+| TMPL-03 | Phase 1 | Pending |
+| TMPL-04 | Phase 1 | Pending |
+| TMPL-05 | Phase 1 | Pending |
+| TMPL-06 | Phase 2 | Pending |
+| TMPL-07 | Phase 2 | Pending |
+| TMPL-08 | Phase 2 | Pending |
+| TMPL-09 | Phase 2 | Pending |
+| TMPL-10 | Phase 3 | Pending |
+| TMPL-11 | Phase 3 | Pending |
+| TMPL-12 | Phase 3 | Pending |
+| INFR-01 | Phase 1 | Pending |
+| INFR-02 | Phase 1 | Pending |
+| INFR-03 | Phase 1 | Pending |
+| INFR-04 | Phase 1 | Pending |
+
+**Coverage:**
+- v1 requirements: 16 total
+- Mapped to phases: 16
+- Unmapped: 0 ✓
+
+---
+*Requirements defined: 2026-03-17*
+*Last updated: 2026-03-17 after initial definition*
